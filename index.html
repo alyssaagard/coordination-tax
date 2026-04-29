@@ -1,0 +1,3482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Coordination Tax · Field Artillery Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg-page: #F7F2EC;
+  --bg-card: #FFFFFF;
+  --bg-dark: #1B2333;
+  --bg-dark-2: #232B3A;
+  --text-primary: #1A1A18;
+  --text-on-dark: #F5F1E8;
+  --text-secondary: #5F5E5A;
+  --text-tertiary: #8B8780;
+  --pink-50:  #FDF4F7;
+  --pink-100: #FAE6EB;
+  --pink-200: #F4CFD9;
+  --pink-300: #E8B5C8;
+  --pink-400: #D88FA8;
+  --pink-500: #B86B82;
+  --pink-600: #8C4D5F;
+  --pink-700: #6E3548;
+  --pink-800: #4F2632;
+  --teal:  #5E8A7C;
+  --amber: #C19A5C;
+  --red:   #A85659;
+  --border: rgba(0,0,0,0.08);
+  --border-pink: rgba(216,143,168,0.30);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+h1 {
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500; font-size: 3.0rem; line-height: 1.05;
+  letter-spacing: -0.025em; margin: 0 0 0.4rem 0;
+}
+h2 {
+  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500; font-size: 1.45rem;
+  letter-spacing: -0.01em; margin: 1.6rem 0 0.6rem 0;
+}
+h3 { font-weight: 500; font-size: 1.05rem; margin: 1.2rem 0 0.4rem 0; }
+h4 {
+  font-weight: 500; font-size: 0.78rem; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: 0.10em;
+  margin: 1rem 0 0.5rem 0;
+}
+p { margin: 0.5rem 0; }
+a { color: var(--pink-600); }
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 1.6rem 1.4rem 3rem 1.4rem;
+  position: sticky; top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+.sidebar h1 {
+  font-size: 1.5rem;
+  color: var(--text-on-dark);
+  margin-bottom: 0.1rem;
+}
+.sidebar .version-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 232, 0.45);
+  margin-bottom: 1.6rem;
+}
+.sidebar hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  margin: 1.4rem 0;
+}
+.sidebar h4 {
+  color: var(--pink-300);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  margin: 0.5rem 0 0.4rem 0;
+}
+.sidebar .control-group { margin-bottom: 1.0rem; }
+.sidebar label {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--pink-300);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+.sidebar select, .sidebar input[type=range] {
+  width: 100%;
+}
+.sidebar select {
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+}
+.sidebar select:focus {
+  outline: 2px solid var(--pink-400);
+  outline-offset: -2px;
+}
+.sidebar input[type=range] {
+  -webkit-appearance: none; appearance: none;
+  background: transparent;
+  margin: 0.4rem 0 0 0;
+}
+.sidebar input[type=range]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+.sidebar input[type=range]::-moz-range-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+.sidebar input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--pink-300);
+  border: 2px solid var(--bg-dark);
+  margin-top: -6px;
+  cursor: pointer;
+}
+.sidebar input[type=range]::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--pink-300);
+  border: 2px solid var(--bg-dark);
+  cursor: pointer;
+}
+.sidebar .slider-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+.sidebar .slider-row .slider-value {
+  color: var(--text-on-dark);
+  font-weight: 500;
+}
+.sidebar .platform-radio {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sidebar .platform-radio label {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-family: inherit; font-size: 12.5px;
+  color: var(--text-on-dark);
+  text-transform: none; letter-spacing: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.sidebar .platform-radio label:hover {
+  background: rgba(216, 143, 168, 0.10);
+  border-color: rgba(216, 143, 168, 0.30);
+}
+.sidebar .platform-radio input[type=radio] {
+  accent-color: var(--pink-400);
+}
+.sidebar .platform-radio label.selected {
+  background: rgba(216, 143, 168, 0.15);
+  border-color: var(--pink-400);
+}
+.sidebar .checkbox-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-on-dark);
+  text-transform: none; letter-spacing: 0;
+  margin: 0.4rem 0;
+}
+.sidebar .checkbox-row input[type=checkbox] {
+  accent-color: var(--pink-400);
+}
+.sidebar .baseline-display {
+  background: rgba(216, 143, 168, 0.10);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text-on-dark);
+  margin-top: 0.5rem;
+}
+
+/* Main content area */
+.content {
+  padding: 2.5rem 2.5rem 5rem 2.5rem;
+  max-width: 1200px;
+}
+.header-banner {
+  margin: -2.5rem -2.5rem 2rem -2.5rem;
+  padding: 1.8rem 2.5rem 2.2rem 2.5rem;
+  background: linear-gradient(180deg, var(--pink-50) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+}
+.header-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pink-600);
+  margin-bottom: 8px;
+}
+.header-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-top: 0.6rem;
+  max-width: 720px;
+  line-height: 1.55;
+}
+.preset-banner {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  border-left: 3px solid var(--pink-400);
+  padding: 14px 18px;
+  margin: 0 0 1.8rem 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.preset-banner b { color: var(--pink-300); }
+
+/* Metrics row */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  transition: all 0.2s ease;
+}
+.metric-card:hover {
+  border-color: var(--border-pink);
+  transform: translateY(-1px);
+}
+.metric-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pink-600);
+  font-weight: 500;
+}
+.metric-value {
+  font-size: 1.7rem;
+  font-weight: 500;
+  margin: 4px 0 0 0;
+  color: var(--text-primary);
+  font-feature-settings: 'tnum';
+}
+.metric-delta {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.metric-delta.warn { color: var(--red); }
+.metric-delta.good { color: var(--teal); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.8rem;
+  gap: 0;
+}
+.tab-btn {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 13px 20px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: -1px;
+}
+.tab-btn:hover {
+  color: var(--pink-700);
+  background: var(--pink-50);
+}
+.tab-btn.active {
+  color: var(--pink-700);
+  border-bottom-color: var(--pink-500);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Info boxes */
+.info-box {
+  background: var(--pink-50);
+  border-left: 3px solid var(--pink-400);
+  padding: 14px 18px;
+  margin: 16px 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--pink-800);
+}
+.info-box.warn { background: #FBEAEA; border-left-color: var(--red); color: #4A1313; }
+.info-box.good { background: #E8F0EB; border-left-color: var(--teal); color: #1F3D34; }
+
+/* Spec table */
+.spec-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.spec-table tr { border-bottom: 1px solid var(--border); }
+.spec-table tr:last-child { border-bottom: none; }
+.spec-table td { padding: 10px 0; }
+.spec-table td:first-child {
+  color: var(--text-secondary);
+  width: 45%;
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+}
+.spec-table td:last-child {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+  font-family: 'DM Mono', monospace;
+  font-size: 12.5px;
+}
+
+/* Munition card */
+.munition-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 6px 0;
+  transition: all 0.15s ease;
+}
+.munition-card.selected {
+  border: 1.5px solid var(--pink-400);
+  background: var(--pink-50);
+  box-shadow: 0 2px 8px rgba(216, 143, 168, 0.15);
+}
+.munition-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.munition-name { font-weight: 500; font-size: 14px; }
+.munition-type {
+  color: var(--text-secondary); font-size: 12px;
+  margin-left: 12px; font-family: 'DM Mono', monospace;
+}
+.munition-stats {
+  font-family: 'DM Mono', monospace; font-size: 12.5px;
+  color: var(--text-primary);
+}
+.munition-notes {
+  font-size: 12.5px; color: var(--text-secondary);
+  margin-top: 8px; line-height: 1.55;
+}
+.munition-sources {
+  font-size: 11px; color: var(--text-tertiary);
+  margin-top: 6px; font-family: 'DM Mono', monospace;
+}
+
+/* Source card */
+.source-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--pink-400);
+  border-radius: 0 4px 4px 0;
+  padding: 14px 18px;
+  margin: 8px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.source-pub {
+  color: var(--pink-700);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+}
+.source-title { font-style: italic; }
+.source-author { font-weight: 500; }
+.source-meta {
+  color: var(--text-tertiary);
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+}
+.source-url {
+  color: var(--pink-600); font-size: 11.5px;
+  font-family: 'DM Mono', monospace; word-break: break-all;
+}
+.source-note {
+  color: var(--text-secondary); font-size: 12.5px;
+  font-style: italic; margin-top: 6px; padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.badge-pink { color: var(--pink-700); background: var(--pink-100); border: 1px solid var(--border-pink); }
+.badge-dark { color: var(--text-on-dark); background: var(--bg-dark); }
+.badge-amber { color: #6B4F1A; background: #F4E5C5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.6rem;
+  margin-bottom: 1rem;
+}
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+/* Divider */
+hr.divider { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+/* Diorama and other SVGs */
+.viz-frame {
+  background: #FAFAF7;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+.viz-frame svg { width: 100%; height: auto; display: block; }
+
+/* Schematic SVG container - matplotlib output is large; constrain it */
+.schematic-frame {
+  background: #FAFAF7;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  padding: 0;
+  overflow: hidden;
+}
+.schematic-frame svg {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+}
+
+/* Footer */
+.app-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; }
+  .metrics-row { grid-template-columns: repeat(2, 1fr); }
+  .three-col { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h1>Controls</h1>
+    <div class="version-tag">Field Artillery Edition · Static build</div>
+
+    <h4>Platform</h4>
+    <div class="platform-radio" id="platform-radio"></div>
+
+    <h4>Munition</h4>
+    <select id="munition-select"></select>
+
+    <hr />
+    <h4>Scenario preset</h4>
+    <select id="preset-select"></select>
+
+    <hr />
+    <h4>Framework parameters</h4>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="use-baseline" checked />
+      <label for="use-baseline" style="margin-bottom: 0; font-family: inherit; font-size: 12.5px; color: var(--text-on-dark); text-transform: none; letter-spacing: 0;">Use platform baseline τ_t</label>
+    </div>
+
+    <div id="baseline-display" class="baseline-display">τ_t = <b><span id="baseline-tau-t">1.50</span> min</b> · platform baseline</div>
+
+    <div class="control-group" id="manual-tau-t-group" style="display: none;">
+      <div class="slider-row"><label>τ_t · technical latency</label><span class="slider-value"><span id="tau-t-value">1.5</span> min</span></div>
+      <input type="range" id="tau-t" min="0.1" max="10" step="0.1" value="1.5" />
+    </div>
+
+    <div class="control-group">
+      <div class="slider-row"><label>τ_p · procedural latency</label><span class="slider-value"><span id="tau-p-value">5.0</span> min</span></div>
+      <input type="range" id="tau-p" min="0" max="30" step="0.5" value="5" />
+    </div>
+
+    <div class="control-group">
+      <div class="slider-row"><label>T_d · decorrelation</label><span class="slider-value"><span id="td-value">7.0</span> min</span></div>
+      <input type="range" id="td" min="1" max="60" step="0.5" value="7" />
+    </div>
+
+    <div class="control-group">
+      <div class="slider-row"><label>s · technical speedup</label><span class="slider-value"><span id="s-value">1</span>×</span></div>
+      <input type="range" id="s" min="1" max="50" step="1" value="1" />
+    </div>
+
+    <div class="control-group">
+      <div class="slider-row"><label>P₀ · baseline kill</label><span class="slider-value"><span id="p0-value">0.70</span></span></div>
+      <input type="range" id="p0" min="0.1" max="1" step="0.05" value="0.7" />
+    </div>
+
+    <hr />
+    <h4>Operational context</h4>
+
+    <div class="control-group">
+      <div class="slider-row"><label>Range to target</label><span class="slider-value"><span id="range-value">20</span> km</span></div>
+      <input type="range" id="range-km" min="2" max="40" step="1" value="20" />
+    </div>
+
+    <div class="control-group">
+      <label style="margin-bottom: 4px;">EW environment</label>
+      <select id="ew-env">
+        <option value="benign">Benign</option>
+        <option value="moderate">Moderate</option>
+        <option value="saturation">Saturation</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <div class="slider-row"><label>CB radar response</label><span class="slider-value"><span id="cb-value">90</span> s</span></div>
+      <input type="range" id="cb-window" min="30" max="600" step="15" value="90" />
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="header-banner">
+      <div class="header-eyebrow">Operational Analysis · Field Artillery</div>
+      <h1>The Coordination Tax</h1>
+      <p class="header-subtitle">
+        Engagement effectiveness in modern fires architectures. The framework
+        composes Amdahl's Law with exponential target perishability to expose
+        when fires programs are technically bound versus procedurally bound.
+        Adjusting framework parameters drives platform-specific weapon behavior
+        across four reference systems.
+      </p>
+    </div>
+
+    <div class="preset-banner" id="preset-banner" style="display: none;"></div>
+
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Coordination tax · K</div>
+        <div class="metric-value" id="m-k">—</div>
+        <div class="metric-delta" id="m-k-delta"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total cycle</div>
+        <div class="metric-value" id="m-cycle">—</div>
+        <div class="metric-delta" id="m-cycle-delta"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">E / P₀ recoverable</div>
+        <div class="metric-value" id="m-e">—</div>
+        <div class="metric-delta" id="m-e-delta"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Time of flight</div>
+        <div class="metric-value" id="m-tof">—</div>
+        <div class="metric-delta" id="m-tof-delta"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">P(kill) · salvo</div>
+        <div class="metric-value" id="m-pkill">—</div>
+        <div class="metric-delta" id="m-pkill-delta"></div>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="diorama">Engagement diorama</button>
+      <button class="tab-btn" data-tab="timeline">Phase decomposition</button>
+      <button class="tab-btn" data-tab="decay">Perishability decay</button>
+      <button class="tab-btn" data-tab="specs">Weapon profile</button>
+      <button class="tab-btn" data-tab="sources">Sources &amp; citations</button>
+    </nav>
+
+    <div class="tab-panel active" id="tab-diorama">
+      <h4>Tactical engagement view</h4>
+      <div class="viz-frame"><svg id="diorama-svg" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="info-box" id="regime-interpretation"></div>
+      <hr class="divider" />
+      <div class="three-col">
+        <div>
+          <h4>Platform</h4>
+          <table class="spec-table" id="diorama-platform-specs"></table>
+        </div>
+        <div>
+          <h4>Munition</h4>
+          <table class="spec-table" id="diorama-munition-specs"></table>
+        </div>
+        <div>
+          <h4>Survivability</h4>
+          <table class="spec-table" id="diorama-survivability"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-timeline">
+      <h4>Engagement cycle · phase decomposition</h4>
+      <div class="info-box" id="timeline-info"></div>
+      <div class="viz-frame"><svg id="timeline-svg" viewBox="0 0 1100 380" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <hr class="divider" />
+      <div class="two-col">
+        <div>
+          <h4>Phase contributions</h4>
+          <table class="spec-table" id="timeline-phases"></table>
+        </div>
+        <div>
+          <h4>Threshold checks</h4>
+          <div id="timeline-checks"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-decay">
+      <h4>Perishability decay curve</h4>
+      <div class="info-box" id="decay-info"></div>
+      <div class="viz-frame"><svg id="decay-svg" viewBox="0 0 1100 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </div>
+
+    <div class="tab-panel" id="tab-specs">
+      <h2 id="spec-title"></h2>
+      <div id="spec-badges" style="margin-bottom: 1rem;"></div>
+      <div class="two-col">
+        <div class="schematic-frame" id="weapon-schematic-container"></div>
+        <table class="spec-table" id="spec-overview"></table>
+      </div>
+      <hr class="divider" />
+      <div class="two-col">
+        <div>
+          <h4>Ballistics</h4>
+          <table class="spec-table" id="spec-ballistics"></table>
+          <h4>Firing</h4>
+          <table class="spec-table" id="spec-firing"></table>
+        </div>
+        <div>
+          <h4>Mobility</h4>
+          <table class="spec-table" id="spec-mobility"></table>
+          <h4>Fire control</h4>
+          <table class="spec-table" id="spec-fcs"></table>
+        </div>
+      </div>
+      <hr class="divider" />
+      <h4>Munitions roster</h4>
+      <div id="munitions-list"></div>
+      <div id="platform-notes"></div>
+      <div id="ukraine-lessons"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-sources">
+      <h4>Sources &amp; citations</h4>
+      <div class="info-box" id="sources-intro"></div>
+      <div id="sources-list"></div>
+    </div>
+
+    <div class="app-footer">
+      Specifications drawn from manufacturer documentation, RUSI commentary on
+      Russian artillery in Ukraine, and open-source technical references current
+      as of early 2026. All figures unclassified. Coordination tax framework
+      composes Amdahl's Law with exponential target-perishability decay.
+      Free for non-commercial use with attribution.
+    </div>
+  </main>
+
+</div>
+
+<!-- Hidden schematic SVGs for the Weapon Profile tab -->
+<div id="schematics-store" style="display: none;">
+  <div data-key="m777"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="266.4pt" viewBox="0 0 518.4 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-04-29T04:02:48.439491</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4 
+L 518.4 266.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #fafaf7"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 259.2 
+L 511.2 259.2 
+L 511.2 7.2 
+L 7.2 7.2 
+z
+" style="fill: #fafaf7"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 7.2 230.85 
+L 511.2 230.85 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #b4b2a9; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mdff2117266" d="M 0 0.612372 
+C 0.162403 0.612372 0.318176 0.547849 0.433013 0.433013 
+C 0.547849 0.318176 0.612372 0.162403 0.612372 0 
+C 0.612372 -0.162403 0.547849 -0.318176 0.433013 -0.433013 
+C 0.318176 -0.547849 0.162403 -0.612372 0 -0.612372 
+C -0.162403 -0.612372 -0.318176 -0.547849 -0.433013 -0.433013 
+C -0.547849 -0.318176 -0.612372 -0.162403 -0.612372 0 
+C -0.612372 0.162403 -0.547849 0.318176 -0.433013 0.433013 
+C -0.318176 0.547849 -0.162403 0.612372 0 0.612372 
+z
+" style="stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </defs>
+    <g clip-path="url(#p65083671ad)">
+     <use xlink:href="#mdff2117266" x="195.96822" y="247.479666" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="486.36001" y="250.066754" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="376.124947" y="237.776338" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="308.923876" y="248.183589" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="85.833395" y="249.855394" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="85.821238" y="244.083551" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="36.474141" y="252.942621" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="443.752777" y="238.361557" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="310.161966" y="254.406158" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="364.068579" y="234.289143" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="17.574585" y="239.022003" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="496.034565" y="251.668319" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="426.751091" y="255.928237" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="114.218912" y="238.069076" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="98.839783" y="240.463796" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="99.635873" y="239.975392" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="160.53809" y="239.043489" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="271.677242" y="254.417315" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="224.900289" y="248.145831" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="153.979487" y="253.495087" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="315.573859" y="237.018569" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="77.504906" y="242.306276" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="154.440903" y="248.753699" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="191.846369" y="254.648538" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="237.059272" y="249.19284" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="402.928685" y="248.879708" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="107.835586" y="239.962184" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="266.374157" y="241.991858" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="305.776943" y="236.486959" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="30.611008" y="245.637661" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="313.402605" y="253.412947" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="93.144158" y="240.322952" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="39.986003" y="239.27469" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="485.438311" y="243.673838" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="493.878545" y="239.050174" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="414.632263" y="245.161807" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="160.72534" y="244.523741" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="56.426745" y="246.622721" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="352.053445" y="255.489508" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="229.036857" y="253.670994" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="68.70727" y="255.356986" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="256.769163" y="242.01715" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="24.531815" y="249.118451" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="465.497483" y="244.836016" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="137.625111" y="236.038159" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="341.111231" y="250.553106" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="164.302382" y="247.001057" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="269.314283" y="239.390097" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="282.741981" y="251.005" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="100.366646" y="254.352593" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="495.870652" y="249.66098" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="397.866943" y="252.495071" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="480.707467" y="235.550167" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="458.192985" y="238.230946" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="308.541589" y="242.083447" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="471.824614" y="236.834294" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="51.800221" y="238.329031" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="105.975363" y="251.93613" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="29.994554" y="236.369074" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#mdff2117266" x="171.166487" y="244.157504" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 26.1 212.58 
+L 45 212.58 
+L 45 201.24 
+L 26.1 201.24 
+z
+" clip-path="url(#p65083671ad)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 26.1 198.72 
+L 43.74 198.72 
+L 43.74 188.64 
+L 26.1 188.64 
+z
+" clip-path="url(#p65083671ad)" style="fill: #6e3548; opacity: 0.85"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 177.3 236.52 
+C 184.317274 236.52 191.048083 233.732007 196.010045 228.770045 
+C 200.972007 223.808083 203.76 217.077274 203.76 210.06 
+C 203.76 203.042726 200.972007 196.311917 196.010045 191.349955 
+C 191.048083 186.387993 184.317274 183.6 177.3 183.6 
+C 170.282726 183.6 163.551917 186.387993 158.589955 191.349955 
+C 153.627993 196.311917 150.84 203.042726 150.84 210.06 
+C 150.84 217.077274 153.627993 223.808083 158.589955 228.770045 
+C 163.551917 233.732007 170.282726 236.52 177.3 236.52 
+z
+" clip-path="url(#p65083671ad)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 177.3 228.96 
+C 182.312339 228.96 187.12006 226.968577 190.664318 223.424318 
+C 194.208577 219.88006 196.2 215.072339 196.2 210.06 
+C 196.2 205.047661 194.208577 200.23994 190.664318 196.695682 
+C 187.12006 193.151423 182.312339 191.16 177.3 191.16 
+C 172.287661 191.16 167.47994 193.151423 163.935682 196.695682 
+C 160.391423 200.23994 158.4 205.047661 158.4 210.06 
+C 158.4 215.072339 160.391423 219.88006 163.935682 223.424318 
+C 167.47994 226.968577 172.287661 228.96 177.3 228.96 
+z
+" clip-path="url(#p65083671ad)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 177.3 216.36 
+C 178.97078 216.36 180.573353 215.696192 181.754773 214.514773 
+C 182.936192 213.333353 183.6 211.73078 183.6 210.06 
+C 183.6 208.38922 182.936192 206.786647 181.754773 205.605227 
+C 180.573353 204.423808 178.97078 203.76 177.3 203.76 
+C 175.62922 203.76 174.026647 204.423808 172.845227 205.605227 
+C 171.663808 206.786647 171 208.38922 171 210.06 
+C 171 211.73078 171.663808 213.333353 172.845227 214.514773 
+C 174.026647 215.696192 175.62922 216.36 177.3 216.36 
+z
+" clip-path="url(#p65083671ad)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 139.5 171 
+L 221.4 171 
+L 227.7 196.2 
+L 133.2 196.2 
+z
+" clip-path="url(#p65083671ad)" style="fill: #b86b82"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 171 133.2 
+L 221.4 133.2 
+L 227.7 171 
+L 158.4 171 
+z
+" clip-path="url(#p65083671ad)" style="fill: #b86b82"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 184.56447 149.512558 
+L 434.112023 114.440936 
+L 432.183084 100.715821 
+L 182.63553 135.787442 
+z
+" clip-path="url(#p65083671ad)" style="fill: #d88fa8; stroke: #8c4d5f; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 206.713495 126.041591 
+L 331.487272 108.505781 
+L 330.522802 101.643223 
+L 205.749026 119.179034 
+z
+" clip-path="url(#p65083671ad)" style="fill: #8c4d5f"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 158.4 155.25 
+L 186.75 155.25 
+L 186.75 126.9 
+L 158.4 126.9 
+z
+" clip-path="url(#p65083671ad)" style="fill: #8c4d5f; stroke: #6e3548; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 400.463565 101.35656 
+L 431.657009 96.972608 
+L 434.638097 118.18415 
+L 403.444653 122.568102 
+z
+" clip-path="url(#p65083671ad)" style="fill: #8c4d5f; stroke: #6e3548; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_2">
+    <path d="M 171 171 
+L 38.7 208.8 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #6e3548; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 171 171 
+L 38.7 196.2 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #6e3548; stroke-opacity: 0.85; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 158.4 210.06 
+L 196.2 210.06 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #6e3548; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 163.935682 223.424318 
+L 190.664318 196.695682 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #6e3548; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 177.3 228.96 
+L 177.3 191.16 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #6e3548; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 190.664318 223.424318 
+L 163.935682 196.695682 
+" clip-path="url(#p65083671ad)" style="fill: none; stroke: #6e3548; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p65083671ad">
+   <rect x="7.2" y="7.2" width="504" height="252"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+  <div data-key="m109"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="266.4pt" viewBox="0 0 518.4 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-04-29T04:02:48.539864</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4 
+L 518.4 266.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #fafaf7"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 259.2 
+L 511.2 259.2 
+L 511.2 7.2 
+L 7.2 7.2 
+z
+" style="fill: #fafaf7"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 7.2 230.85 
+L 511.2 230.85 
+" clip-path="url(#p89741b1390)" style="fill: none; stroke: #b4b2a9; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="ma96f4c4e08" d="M 0 0.612372 
+C 0.162403 0.612372 0.318176 0.547849 0.433013 0.433013 
+C 0.547849 0.318176 0.612372 0.162403 0.612372 0 
+C 0.612372 -0.162403 0.547849 -0.318176 0.433013 -0.433013 
+C 0.318176 -0.547849 0.162403 -0.612372 0 -0.612372 
+C -0.162403 -0.612372 -0.318176 -0.547849 -0.433013 -0.433013 
+C -0.547849 -0.318176 -0.612372 -0.162403 -0.612372 0 
+C -0.612372 0.162403 -0.547849 0.318176 -0.433013 0.433013 
+C -0.318176 0.547849 -0.162403 0.612372 0 0.612372 
+z
+" style="stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </defs>
+    <g clip-path="url(#p89741b1390)">
+     <use xlink:href="#ma96f4c4e08" x="195.96822" y="247.479666" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="486.36001" y="250.066754" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="376.124947" y="237.776338" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="308.923876" y="248.183589" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="85.833395" y="249.855394" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="85.821238" y="244.083551" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="36.474141" y="252.942621" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="443.752777" y="238.361557" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="310.161966" y="254.406158" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="364.068579" y="234.289143" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="17.574585" y="239.022003" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="496.034565" y="251.668319" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="426.751091" y="255.928237" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="114.218912" y="238.069076" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="98.839783" y="240.463796" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="99.635873" y="239.975392" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="160.53809" y="239.043489" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="271.677242" y="254.417315" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="224.900289" y="248.145831" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="153.979487" y="253.495087" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="315.573859" y="237.018569" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="77.504906" y="242.306276" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="154.440903" y="248.753699" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="191.846369" y="254.648538" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="237.059272" y="249.19284" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="402.928685" y="248.879708" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="107.835586" y="239.962184" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="266.374157" y="241.991858" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="305.776943" y="236.486959" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="30.611008" y="245.637661" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="313.402605" y="253.412947" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="93.144158" y="240.322952" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="39.986003" y="239.27469" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="485.438311" y="243.673838" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="493.878545" y="239.050174" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="414.632263" y="245.161807" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="160.72534" y="244.523741" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="56.426745" y="246.622721" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="352.053445" y="255.489508" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="229.036857" y="253.670994" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="68.70727" y="255.356986" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="256.769163" y="242.01715" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="24.531815" y="249.118451" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="465.497483" y="244.836016" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="137.625111" y="236.038159" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="341.111231" y="250.553106" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="164.302382" y="247.001057" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="269.314283" y="239.390097" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="282.741981" y="251.005" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="100.366646" y="254.352593" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="495.870652" y="249.66098" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="397.866943" y="252.495071" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="480.707467" y="235.550167" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="458.192985" y="238.230946" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="308.541589" y="242.083447" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="471.824614" y="236.834294" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="51.800221" y="238.329031" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="105.975363" y="251.93613" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="29.994554" y="236.369074" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#ma96f4c4e08" x="171.166487" y="244.157504" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 26.1 230.85 
+L 366.3 230.85 
+L 366.3 196.2 
+L 26.1 196.2 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 60.75 232.11 
+C 64.425715 232.11 67.951377 230.649623 70.5505 228.0505 
+C 73.149623 225.451377 74.61 221.925715 74.61 218.25 
+C 74.61 214.574285 73.149623 211.048623 70.5505 208.4495 
+C 67.951377 205.850377 64.425715 204.39 60.75 204.39 
+C 57.074285 204.39 53.548623 205.850377 50.9495 208.4495 
+C 48.350377 211.048623 46.89 214.574285 46.89 218.25 
+C 46.89 221.925715 48.350377 225.451377 50.9495 228.0505 
+C 53.548623 230.649623 57.074285 232.11 60.75 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 60.75 226.44 
+C 62.922013 226.44 65.005359 225.57705 66.541205 224.041205 
+C 68.07705 222.505359 68.94 220.422013 68.94 218.25 
+C 68.94 216.077987 68.07705 213.994641 66.541205 212.458795 
+C 65.005359 210.92295 62.922013 210.06 60.75 210.06 
+C 58.577987 210.06 56.494641 210.92295 54.958795 212.458795 
+C 53.42295 213.994641 52.56 216.077987 52.56 218.25 
+C 52.56 220.422013 53.42295 222.505359 54.958795 224.041205 
+C 56.494641 225.57705 58.577987 226.44 60.75 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 104.85 232.11 
+C 108.525715 232.11 112.051377 230.649623 114.6505 228.0505 
+C 117.249623 225.451377 118.71 221.925715 118.71 218.25 
+C 118.71 214.574285 117.249623 211.048623 114.6505 208.4495 
+C 112.051377 205.850377 108.525715 204.39 104.85 204.39 
+C 101.174285 204.39 97.648623 205.850377 95.0495 208.4495 
+C 92.450377 211.048623 90.99 214.574285 90.99 218.25 
+C 90.99 221.925715 92.450377 225.451377 95.0495 228.0505 
+C 97.648623 230.649623 101.174285 232.11 104.85 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 104.85 226.44 
+C 107.022013 226.44 109.105359 225.57705 110.641205 224.041205 
+C 112.17705 222.505359 113.04 220.422013 113.04 218.25 
+C 113.04 216.077987 112.17705 213.994641 110.641205 212.458795 
+C 109.105359 210.92295 107.022013 210.06 104.85 210.06 
+C 102.677987 210.06 100.594641 210.92295 99.058795 212.458795 
+C 97.52295 213.994641 96.66 216.077987 96.66 218.25 
+C 96.66 220.422013 97.52295 222.505359 99.058795 224.041205 
+C 100.594641 225.57705 102.677987 226.44 104.85 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 148.95 232.11 
+C 152.625715 232.11 156.151377 230.649623 158.7505 228.0505 
+C 161.349623 225.451377 162.81 221.925715 162.81 218.25 
+C 162.81 214.574285 161.349623 211.048623 158.7505 208.4495 
+C 156.151377 205.850377 152.625715 204.39 148.95 204.39 
+C 145.274285 204.39 141.748623 205.850377 139.1495 208.4495 
+C 136.550377 211.048623 135.09 214.574285 135.09 218.25 
+C 135.09 221.925715 136.550377 225.451377 139.1495 228.0505 
+C 141.748623 230.649623 145.274285 232.11 148.95 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 148.95 226.44 
+C 151.122013 226.44 153.205359 225.57705 154.741205 224.041205 
+C 156.27705 222.505359 157.14 220.422013 157.14 218.25 
+C 157.14 216.077987 156.27705 213.994641 154.741205 212.458795 
+C 153.205359 210.92295 151.122013 210.06 148.95 210.06 
+C 146.777987 210.06 144.694641 210.92295 143.158795 212.458795 
+C 141.62295 213.994641 140.76 216.077987 140.76 218.25 
+C 140.76 220.422013 141.62295 222.505359 143.158795 224.041205 
+C 144.694641 225.57705 146.777987 226.44 148.95 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 193.05 232.11 
+C 196.725715 232.11 200.251377 230.649623 202.8505 228.0505 
+C 205.449623 225.451377 206.91 221.925715 206.91 218.25 
+C 206.91 214.574285 205.449623 211.048623 202.8505 208.4495 
+C 200.251377 205.850377 196.725715 204.39 193.05 204.39 
+C 189.374285 204.39 185.848623 205.850377 183.2495 208.4495 
+C 180.650377 211.048623 179.19 214.574285 179.19 218.25 
+C 179.19 221.925715 180.650377 225.451377 183.2495 228.0505 
+C 185.848623 230.649623 189.374285 232.11 193.05 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 193.05 226.44 
+C 195.222013 226.44 197.305359 225.57705 198.841205 224.041205 
+C 200.37705 222.505359 201.24 220.422013 201.24 218.25 
+C 201.24 216.077987 200.37705 213.994641 198.841205 212.458795 
+C 197.305359 210.92295 195.222013 210.06 193.05 210.06 
+C 190.877987 210.06 188.794641 210.92295 187.258795 212.458795 
+C 185.72295 213.994641 184.86 216.077987 184.86 218.25 
+C 184.86 220.422013 185.72295 222.505359 187.258795 224.041205 
+C 188.794641 225.57705 190.877987 226.44 193.05 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 237.15 232.11 
+C 240.825715 232.11 244.351377 230.649623 246.9505 228.0505 
+C 249.549623 225.451377 251.01 221.925715 251.01 218.25 
+C 251.01 214.574285 249.549623 211.048623 246.9505 208.4495 
+C 244.351377 205.850377 240.825715 204.39 237.15 204.39 
+C 233.474285 204.39 229.948623 205.850377 227.3495 208.4495 
+C 224.750377 211.048623 223.29 214.574285 223.29 218.25 
+C 223.29 221.925715 224.750377 225.451377 227.3495 228.0505 
+C 229.948623 230.649623 233.474285 232.11 237.15 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 237.15 226.44 
+C 239.322013 226.44 241.405359 225.57705 242.941205 224.041205 
+C 244.47705 222.505359 245.34 220.422013 245.34 218.25 
+C 245.34 216.077987 244.47705 213.994641 242.941205 212.458795 
+C 241.405359 210.92295 239.322013 210.06 237.15 210.06 
+C 234.977987 210.06 232.894641 210.92295 231.358795 212.458795 
+C 229.82295 213.994641 228.96 216.077987 228.96 218.25 
+C 228.96 220.422013 229.82295 222.505359 231.358795 224.041205 
+C 232.894641 225.57705 234.977987 226.44 237.15 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 281.25 232.11 
+C 284.925715 232.11 288.451377 230.649623 291.0505 228.0505 
+C 293.649623 225.451377 295.11 221.925715 295.11 218.25 
+C 295.11 214.574285 293.649623 211.048623 291.0505 208.4495 
+C 288.451377 205.850377 284.925715 204.39 281.25 204.39 
+C 277.574285 204.39 274.048623 205.850377 271.4495 208.4495 
+C 268.850377 211.048623 267.39 214.574285 267.39 218.25 
+C 267.39 221.925715 268.850377 225.451377 271.4495 228.0505 
+C 274.048623 230.649623 277.574285 232.11 281.25 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 281.25 226.44 
+C 283.422013 226.44 285.505359 225.57705 287.041205 224.041205 
+C 288.57705 222.505359 289.44 220.422013 289.44 218.25 
+C 289.44 216.077987 288.57705 213.994641 287.041205 212.458795 
+C 285.505359 210.92295 283.422013 210.06 281.25 210.06 
+C 279.077987 210.06 276.994641 210.92295 275.458795 212.458795 
+C 273.92295 213.994641 273.06 216.077987 273.06 218.25 
+C 273.06 220.422013 273.92295 222.505359 275.458795 224.041205 
+C 276.994641 225.57705 279.077987 226.44 281.25 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 325.35 232.11 
+C 329.025715 232.11 332.551377 230.649623 335.1505 228.0505 
+C 337.749623 225.451377 339.21 221.925715 339.21 218.25 
+C 339.21 214.574285 337.749623 211.048623 335.1505 208.4495 
+C 332.551377 205.850377 329.025715 204.39 325.35 204.39 
+C 321.674285 204.39 318.148623 205.850377 315.5495 208.4495 
+C 312.950377 211.048623 311.49 214.574285 311.49 218.25 
+C 311.49 221.925715 312.950377 225.451377 315.5495 228.0505 
+C 318.148623 230.649623 321.674285 232.11 325.35 232.11 
+z
+" clip-path="url(#p89741b1390)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 325.35 226.44 
+C 327.522013 226.44 329.605359 225.57705 331.141205 224.041205 
+C 332.67705 222.505359 333.54 220.422013 333.54 218.25 
+C 333.54 216.077987 332.67705 213.994641 331.141205 212.458795 
+C 329.605359 210.92295 327.522013 210.06 325.35 210.06 
+C 323.177987 210.06 321.094641 210.92295 319.558795 212.458795 
+C 318.02295 213.994641 317.16 216.077987 317.16 218.25 
+C 317.16 220.422013 318.02295 222.505359 319.558795 224.041205 
+C 321.094641 225.57705 323.177987 226.44 325.35 226.44 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 356.85 218.25 
+C 360.191559 218.25 363.396706 216.922385 365.759545 214.559545 
+C 368.122385 212.196706 369.45 208.991559 369.45 205.65 
+C 369.45 202.308441 368.122385 199.103294 365.759545 196.740455 
+C 363.396706 194.377615 360.191559 193.05 356.85 193.05 
+C 353.508441 193.05 350.303294 194.377615 347.940455 196.740455 
+C 345.577615 199.103294 344.25 202.308441 344.25 205.65 
+C 344.25 208.991559 345.577615 212.196706 347.940455 214.559545 
+C 350.303294 216.922385 353.508441 218.25 356.85 218.25 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 356.85 213.21 
+C 358.854935 213.21 360.778024 212.413431 362.195727 210.995727 
+C 363.613431 209.578024 364.41 207.654935 364.41 205.65 
+C 364.41 203.645065 363.613431 201.721976 362.195727 200.304273 
+C 360.778024 198.886569 358.854935 198.09 356.85 198.09 
+C 354.845065 198.09 352.921976 198.886569 351.504273 200.304273 
+C 350.086569 201.721976 349.29 203.645065 349.29 205.65 
+C 349.29 207.654935 350.086569 209.578024 351.504273 210.995727 
+C 352.921976 212.413431 354.845065 213.21 356.85 213.21 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 33.66 216.99 
+C 36.667403 216.99 39.552036 215.795146 41.678591 213.668591 
+C 43.805146 211.542036 45 208.657403 45 205.65 
+C 45 202.642597 43.805146 199.757964 41.678591 197.631409 
+C 39.552036 195.504854 36.667403 194.31 33.66 194.31 
+C 30.652597 194.31 27.767964 195.504854 25.641409 197.631409 
+C 23.514854 199.757964 22.32 202.642597 22.32 205.65 
+C 22.32 208.657403 23.514854 211.542036 25.641409 213.668591 
+C 27.767964 215.795146 30.652597 216.99 33.66 216.99 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 33.66 211.95 
+C 35.33078 211.95 36.933353 211.286192 38.114773 210.104773 
+C 39.296192 208.923353 39.96 207.32078 39.96 205.65 
+C 39.96 203.97922 39.296192 202.376647 38.114773 201.195227 
+C 36.933353 200.013808 35.33078 199.35 33.66 199.35 
+C 31.98922 199.35 30.386647 200.013808 29.205227 201.195227 
+C 28.023808 202.376647 27.36 203.97922 27.36 205.65 
+C 27.36 207.32078 28.023808 208.923353 29.205227 210.104773 
+C 30.386647 211.286192 31.98922 211.95 33.66 211.95 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 33.66 196.2 
+L 33.66 152.1 
+L 70.2 120.6 
+L 322.2 120.6 
+L 360 142.65 
+L 360 196.2 
+z
+" clip-path="url(#p89741b1390)" style="fill: #b86b82; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 70.2 120.6 
+L 322.2 120.6 
+L 315.9 130.05 
+L 76.5 130.05 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 95.4 133.2 
+L 126.9 133.2 
+L 126.9 121.86 
+L 95.4 121.86 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 325.35 174.15 
+L 331.65 174.15 
+L 331.65 155.25 
+L 325.35 155.25 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 333.54 174.15 
+L 339.84 174.15 
+L 339.84 155.25 
+L 333.54 155.25 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 341.73 174.15 
+L 348.03 174.15 
+L 348.03 155.25 
+L 341.73 155.25 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 349.92 174.15 
+L 356.22 174.15 
+L 356.22 155.25 
+L 349.92 155.25 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 114.3 120.6 
+L 278.1 120.6 
+L 297 79.65 
+L 126.9 79.65 
+z
+" clip-path="url(#p89741b1390)" style="fill: #b86b82; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 126.9 79.65 
+L 297 79.65 
+L 290.7 84.06 
+L 133.2 84.06 
+z
+" clip-path="url(#p89741b1390)" style="fill: #e8afc0"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 227.7 85.95 
+C 231.041559 85.95 234.246706 84.622385 236.609545 82.259545 
+C 238.972385 79.896706 240.3 76.691559 240.3 73.35 
+C 240.3 70.008441 238.972385 66.803294 236.609545 64.440455 
+C 234.246706 62.077615 231.041559 60.75 227.7 60.75 
+C 224.358441 60.75 221.153294 62.077615 218.790455 64.440455 
+C 216.427615 66.803294 215.1 70.008441 215.1 73.35 
+C 215.1 76.691559 216.427615 79.896706 218.790455 82.259545 
+C 221.153294 84.622385 224.358441 85.95 227.7 85.95 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 249.75 79.65 
+L 278.1 79.65 
+L 278.1 73.35 
+L 249.75 73.35 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 284.4 108 
+L 306.45 108 
+L 306.45 89.1 
+L 284.4 89.1 
+z
+" clip-path="url(#p89741b1390)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 300.676823 103.56239 
+L 519.968901 80.513864 
+L 518.915254 70.489083 
+L 299.623177 93.53761 
+z
+" clip-path="url(#p89741b1390)" style="fill: #d88fa8; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 412.928783 98.036472 
+C 415.936186 98.036472 418.820819 96.841618 420.947374 94.715063 
+C 423.073929 92.588508 424.268783 89.703875 424.268783 86.696472 
+C 424.268783 83.689069 423.073929 80.804437 420.947374 78.677881 
+C 418.820819 76.551326 415.936186 75.356472 412.928783 75.356472 
+C 409.92138 75.356472 407.036747 76.551326 404.910192 78.677881 
+C 402.783637 80.804437 401.588783 83.689069 401.588783 86.696472 
+C 401.588783 89.703875 402.783637 92.588508 404.910192 94.715063 
+C 407.036747 96.841618 409.92138 98.036472 412.928783 98.036472 
+z
+" clip-path="url(#p89741b1390)" style="fill: #8c4d5f"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 493.524038 69.990457 
+L 518.58599 67.35634 
+L 520.298166 83.646608 
+L 495.236214 86.280725 
+z
+" clip-path="url(#p89741b1390)" style="fill: #8c4d5f; stroke: #6e3548; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p89741b1390">
+   <rect x="7.2" y="7.2" width="504" height="252"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+  <div data-key="himars"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="266.4pt" viewBox="0 0 518.4 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-04-29T04:02:48.615748</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4 
+L 518.4 266.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #fafaf7"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 259.2 
+L 511.2 259.2 
+L 511.2 7.2 
+L 7.2 7.2 
+z
+" style="fill: #fafaf7"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 7.2 230.85 
+L 511.2 230.85 
+" clip-path="url(#pd947e0df06)" style="fill: none; stroke: #b4b2a9; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m5ae555a02d" d="M 0 0.612372 
+C 0.162403 0.612372 0.318176 0.547849 0.433013 0.433013 
+C 0.547849 0.318176 0.612372 0.162403 0.612372 0 
+C 0.612372 -0.162403 0.547849 -0.318176 0.433013 -0.433013 
+C 0.318176 -0.547849 0.162403 -0.612372 0 -0.612372 
+C -0.162403 -0.612372 -0.318176 -0.547849 -0.433013 -0.433013 
+C -0.547849 -0.318176 -0.612372 -0.162403 -0.612372 0 
+C -0.612372 0.162403 -0.547849 0.318176 -0.433013 0.433013 
+C -0.318176 0.547849 -0.162403 0.612372 0 0.612372 
+z
+" style="stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </defs>
+    <g clip-path="url(#pd947e0df06)">
+     <use xlink:href="#m5ae555a02d" x="195.96822" y="247.479666" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="486.36001" y="250.066754" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="376.124947" y="237.776338" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="308.923876" y="248.183589" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="85.833395" y="249.855394" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="85.821238" y="244.083551" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="36.474141" y="252.942621" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="443.752777" y="238.361557" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="310.161966" y="254.406158" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="364.068579" y="234.289143" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="17.574585" y="239.022003" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="496.034565" y="251.668319" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="426.751091" y="255.928237" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="114.218912" y="238.069076" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="98.839783" y="240.463796" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="99.635873" y="239.975392" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="160.53809" y="239.043489" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="271.677242" y="254.417315" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="224.900289" y="248.145831" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="153.979487" y="253.495087" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="315.573859" y="237.018569" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="77.504906" y="242.306276" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="154.440903" y="248.753699" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="191.846369" y="254.648538" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="237.059272" y="249.19284" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="402.928685" y="248.879708" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="107.835586" y="239.962184" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="266.374157" y="241.991858" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="305.776943" y="236.486959" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="30.611008" y="245.637661" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="313.402605" y="253.412947" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="93.144158" y="240.322952" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="39.986003" y="239.27469" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="485.438311" y="243.673838" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="493.878545" y="239.050174" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="414.632263" y="245.161807" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="160.72534" y="244.523741" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="56.426745" y="246.622721" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="352.053445" y="255.489508" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="229.036857" y="253.670994" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="68.70727" y="255.356986" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="256.769163" y="242.01715" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="24.531815" y="249.118451" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="465.497483" y="244.836016" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="137.625111" y="236.038159" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="341.111231" y="250.553106" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="164.302382" y="247.001057" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="269.314283" y="239.390097" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="282.741981" y="251.005" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="100.366646" y="254.352593" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="495.870652" y="249.66098" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="397.866943" y="252.495071" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="480.707467" y="235.550167" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="458.192985" y="238.230946" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="308.541589" y="242.083447" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="471.824614" y="236.834294" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="51.800221" y="238.329031" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="105.975363" y="251.93613" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="29.994554" y="236.369074" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m5ae555a02d" x="171.166487" y="244.157504" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 67.05 235.26 
+C 72.396494 235.26 77.52473 233.135815 81.305273 229.355273 
+C 85.085815 225.57473 87.21 220.446494 87.21 215.1 
+C 87.21 209.753506 85.085815 204.62527 81.305273 200.844727 
+C 77.52473 197.064185 72.396494 194.94 67.05 194.94 
+C 61.703506 194.94 56.57527 197.064185 52.794727 200.844727 
+C 49.014185 204.62527 46.89 209.753506 46.89 215.1 
+C 46.89 220.446494 49.014185 225.57473 52.794727 229.355273 
+C 56.57527 233.135815 61.703506 235.26 67.05 235.26 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 67.05 228.96 
+C 70.725715 228.96 74.251377 227.499623 76.8505 224.9005 
+C 79.449623 222.301377 80.91 218.775715 80.91 215.1 
+C 80.91 211.424285 79.449623 207.898623 76.8505 205.2995 
+C 74.251377 202.700377 70.725715 201.24 67.05 201.24 
+C 63.374285 201.24 59.848623 202.700377 57.2495 205.2995 
+C 54.650377 207.898623 53.19 211.424285 53.19 215.1 
+C 53.19 218.775715 54.650377 222.301377 57.2495 224.9005 
+C 59.848623 227.499623 63.374285 228.96 67.05 228.96 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 67.05 220.14 
+C 68.386624 220.14 69.668683 219.608954 70.613818 218.663818 
+C 71.558954 217.718683 72.09 216.436624 72.09 215.1 
+C 72.09 213.763376 71.558954 212.481317 70.613818 211.536182 
+C 69.668683 210.591046 68.386624 210.06 67.05 210.06 
+C 65.713376 210.06 64.431317 210.591046 63.486182 211.536182 
+C 62.541046 212.481317 62.01 213.763376 62.01 215.1 
+C 62.01 216.436624 62.541046 217.718683 63.486182 218.663818 
+C 64.431317 219.608954 65.713376 220.14 67.05 220.14 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 259.2 235.26 
+C 264.546494 235.26 269.67473 233.135815 273.455273 229.355273 
+C 277.235815 225.57473 279.36 220.446494 279.36 215.1 
+C 279.36 209.753506 277.235815 204.62527 273.455273 200.844727 
+C 269.67473 197.064185 264.546494 194.94 259.2 194.94 
+C 253.853506 194.94 248.72527 197.064185 244.944727 200.844727 
+C 241.164185 204.62527 239.04 209.753506 239.04 215.1 
+C 239.04 220.446494 241.164185 225.57473 244.944727 229.355273 
+C 248.72527 233.135815 253.853506 235.26 259.2 235.26 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 259.2 228.96 
+C 262.875715 228.96 266.401377 227.499623 269.0005 224.9005 
+C 271.599623 222.301377 273.06 218.775715 273.06 215.1 
+C 273.06 211.424285 271.599623 207.898623 269.0005 205.2995 
+C 266.401377 202.700377 262.875715 201.24 259.2 201.24 
+C 255.524285 201.24 251.998623 202.700377 249.3995 205.2995 
+C 246.800377 207.898623 245.34 211.424285 245.34 215.1 
+C 245.34 218.775715 246.800377 222.301377 249.3995 224.9005 
+C 251.998623 227.499623 255.524285 228.96 259.2 228.96 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 259.2 220.14 
+C 260.536624 220.14 261.818683 219.608954 262.763818 218.663818 
+C 263.708954 217.718683 264.24 216.436624 264.24 215.1 
+C 264.24 213.763376 263.708954 212.481317 262.763818 211.536182 
+C 261.818683 210.591046 260.536624 210.06 259.2 210.06 
+C 257.863376 210.06 256.581317 210.591046 255.636182 211.536182 
+C 254.691046 212.481317 254.16 213.763376 254.16 215.1 
+C 254.16 216.436624 254.691046 217.718683 255.636182 218.663818 
+C 256.581317 219.608954 257.863376 220.14 259.2 220.14 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 319.05 235.26 
+C 324.396494 235.26 329.52473 233.135815 333.305273 229.355273 
+C 337.085815 225.57473 339.21 220.446494 339.21 215.1 
+C 339.21 209.753506 337.085815 204.62527 333.305273 200.844727 
+C 329.52473 197.064185 324.396494 194.94 319.05 194.94 
+C 313.703506 194.94 308.57527 197.064185 304.794727 200.844727 
+C 301.014185 204.62527 298.89 209.753506 298.89 215.1 
+C 298.89 220.446494 301.014185 225.57473 304.794727 229.355273 
+C 308.57527 233.135815 313.703506 235.26 319.05 235.26 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 319.05 228.96 
+C 322.725715 228.96 326.251377 227.499623 328.8505 224.9005 
+C 331.449623 222.301377 332.91 218.775715 332.91 215.1 
+C 332.91 211.424285 331.449623 207.898623 328.8505 205.2995 
+C 326.251377 202.700377 322.725715 201.24 319.05 201.24 
+C 315.374285 201.24 311.848623 202.700377 309.2495 205.2995 
+C 306.650377 207.898623 305.19 211.424285 305.19 215.1 
+C 305.19 218.775715 306.650377 222.301377 309.2495 224.9005 
+C 311.848623 227.499623 315.374285 228.96 319.05 228.96 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 319.05 220.14 
+C 320.386624 220.14 321.668683 219.608954 322.613818 218.663818 
+C 323.558954 217.718683 324.09 216.436624 324.09 215.1 
+C 324.09 213.763376 323.558954 212.481317 322.613818 211.536182 
+C 321.668683 210.591046 320.386624 210.06 319.05 210.06 
+C 317.713376 210.06 316.431317 210.591046 315.486182 211.536182 
+C 314.541046 212.481317 314.01 213.763376 314.01 215.1 
+C 314.01 216.436624 314.541046 217.718683 315.486182 218.663818 
+C 316.431317 219.608954 317.713376 220.14 319.05 220.14 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 38.7 199.35 
+L 353.7 199.35 
+L 353.7 186.75 
+L 38.7 186.75 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 32.4 186.75 
+L 32.4 161.55 
+L 51.3 136.35 
+L 136.35 136.35 
+L 136.35 186.75 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #b86b82; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 41.85 161.55 
+L 56.34 142.65 
+L 130.05 142.65 
+L 130.05 161.55 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #fae6eb; stroke: #8c4d5f; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 98.55 183.6 
+L 130.05 183.6 
+L 130.05 163.44 
+L 98.55 163.44 
+L 98.55 183.6 
+z
+" clip-path="url(#pd947e0df06)" style="fill: none; stroke: #6e3548; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 123.75 176.04 
+C 124.418312 176.04 125.059341 175.774477 125.531909 175.301909 
+C 126.004477 174.829341 126.27 174.188312 126.27 173.52 
+C 126.27 172.851688 126.004477 172.210659 125.531909 171.738091 
+C 125.059341 171.265523 124.418312 171 123.75 171 
+C 123.081688 171 122.440659 171.265523 121.968091 171.738091 
+C 121.495523 172.210659 121.23 172.851688 121.23 173.52 
+C 121.23 174.188312 121.495523 174.829341 121.968091 175.301909 
+C 122.440659 175.774477 123.081688 176.04 123.75 176.04 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 139.5 183.6 
+L 360 183.6 
+L 360 164.7 
+L 139.5 164.7 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 155.25 164.7 
+L 218.25 164.7 
+L 218.25 145.8 
+L 155.25 145.8 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #b86b82"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 161.55 148.95 
+L 375.500208 95.606222 
+L 367.117614 61.985475 
+L 153.167406 115.329253 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #b86b82; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 154.691514 121.442116 
+L 368.641722 68.098338 
+L 367.117614 61.985475 
+L 153.167406 115.329253 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 370.460208 95.60311 
+C 371.796831 95.60311 373.07889 95.072064 374.024026 94.126928 
+C 374.969161 93.181793 375.500208 91.899734 375.500208 90.56311 
+C 375.500208 89.226486 374.969161 87.944427 374.024026 86.999292 
+C 373.07889 86.054156 371.796831 85.52311 370.460208 85.52311 
+C 369.123584 85.52311 367.841525 86.054156 366.896389 86.999292 
+C 365.951254 87.944427 365.420208 89.226486 365.420208 90.56311 
+C 365.420208 91.899734 365.951254 93.181793 366.896389 94.126928 
+C 367.841525 95.072064 369.123584 95.60311 370.460208 95.60311 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 370.460208 85.516886 
+C 371.796831 85.516886 373.07889 84.98584 374.024026 84.040704 
+C 374.969161 83.095568 375.500208 81.81351 375.500208 80.476886 
+C 375.500208 79.140262 374.969161 77.858203 374.024026 76.913068 
+C 373.07889 75.967932 371.796831 75.436886 370.460208 75.436886 
+C 369.123584 75.436886 367.841525 75.967932 366.896389 76.913068 
+C 365.951254 77.858203 365.420208 79.140262 365.420208 80.476886 
+C 365.420208 81.81351 365.951254 83.095568 366.896389 84.040704 
+C 367.841525 84.98584 369.123584 85.516886 370.460208 85.516886 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 370.460208 75.430662 
+C 371.796831 75.430662 373.07889 74.899616 374.024026 73.95448 
+C 374.969161 73.009344 375.500208 71.727285 375.500208 70.390662 
+C 375.500208 69.054038 374.969161 67.771979 374.024026 66.826844 
+C 373.07889 65.881708 371.796831 65.350662 370.460208 65.350662 
+C 369.123584 65.350662 367.841525 65.881708 366.896389 66.826844 
+C 365.951254 67.771979 365.420208 69.054038 365.420208 70.390662 
+C 365.420208 71.727285 365.951254 73.009344 366.896389 73.95448 
+C 367.841525 74.899616 369.123584 75.430662 370.460208 75.430662 
+z
+" clip-path="url(#pd947e0df06)" style="fill: #4f2632"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_2">
+    <path d="M 90.36 161.55 
+L 90.36 142.65 
+" clip-path="url(#pd947e0df06)" style="fill: none; stroke: #8c4d5f; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 167.85 164.7 
+L 186.75 148.95 
+" clip-path="url(#pd947e0df06)" style="fill: none; stroke: #6e3548; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 215.1 164.7 
+L 199.35 148.95 
+" clip-path="url(#pd947e0df06)" style="fill: none; stroke: #6e3548; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd947e0df06">
+   <rect x="7.2" y="7.2" width="504" height="252"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+  <div data-key="msta"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="266.4pt" viewBox="0 0 518.4 266.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-04-29T04:02:48.714060</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 266.4 
+L 518.4 266.4 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #fafaf7"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.2 259.2 
+L 511.2 259.2 
+L 511.2 7.2 
+L 7.2 7.2 
+z
+" style="fill: #fafaf7"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 7.2 230.85 
+L 511.2 230.85 
+" clip-path="url(#p62367dc56a)" style="fill: none; stroke: #b4b2a9; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m0953aea855" d="M 0 0.612372 
+C 0.162403 0.612372 0.318176 0.547849 0.433013 0.433013 
+C 0.547849 0.318176 0.612372 0.162403 0.612372 0 
+C 0.612372 -0.162403 0.547849 -0.318176 0.433013 -0.433013 
+C 0.318176 -0.547849 0.162403 -0.612372 0 -0.612372 
+C -0.162403 -0.612372 -0.318176 -0.547849 -0.433013 -0.433013 
+C -0.547849 -0.318176 -0.612372 -0.162403 -0.612372 0 
+C -0.612372 0.162403 -0.547849 0.318176 -0.433013 0.433013 
+C -0.318176 0.547849 -0.162403 0.612372 0 0.612372 
+z
+" style="stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </defs>
+    <g clip-path="url(#p62367dc56a)">
+     <use xlink:href="#m0953aea855" x="195.96822" y="247.479666" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="486.36001" y="250.066754" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="376.124947" y="237.776338" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="308.923876" y="248.183589" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="85.833395" y="249.855394" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="85.821238" y="244.083551" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="36.474141" y="252.942621" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="443.752777" y="238.361557" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="310.161966" y="254.406158" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="364.068579" y="234.289143" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="17.574585" y="239.022003" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="496.034565" y="251.668319" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="426.751091" y="255.928237" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="114.218912" y="238.069076" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="98.839783" y="240.463796" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="99.635873" y="239.975392" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="160.53809" y="239.043489" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="271.677242" y="254.417315" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="224.900289" y="248.145831" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="153.979487" y="253.495087" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="315.573859" y="237.018569" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="77.504906" y="242.306276" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="154.440903" y="248.753699" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="191.846369" y="254.648538" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="237.059272" y="249.19284" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="402.928685" y="248.879708" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="107.835586" y="239.962184" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="266.374157" y="241.991858" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="305.776943" y="236.486959" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="30.611008" y="245.637661" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="313.402605" y="253.412947" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="93.144158" y="240.322952" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="39.986003" y="239.27469" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="485.438311" y="243.673838" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="493.878545" y="239.050174" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="414.632263" y="245.161807" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="160.72534" y="244.523741" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="56.426745" y="246.622721" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="352.053445" y="255.489508" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="229.036857" y="253.670994" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="68.70727" y="255.356986" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="256.769163" y="242.01715" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="24.531815" y="249.118451" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="465.497483" y="244.836016" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="137.625111" y="236.038159" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="341.111231" y="250.553106" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="164.302382" y="247.001057" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="269.314283" y="239.390097" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="282.741981" y="251.005" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="100.366646" y="254.352593" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="495.870652" y="249.66098" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="397.866943" y="252.495071" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="480.707467" y="235.550167" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="458.192985" y="238.230946" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="308.541589" y="242.083447" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="471.824614" y="236.834294" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="51.800221" y="238.329031" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="105.975363" y="251.93613" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="29.994554" y="236.369074" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+     <use xlink:href="#m0953aea855" x="171.166487" y="244.157504" style="fill: #b4b2a9; fill-opacity: 0.5; stroke: #b4b2a9; stroke-opacity: 0.5"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 26.1 230.85 
+L 378.9 230.85 
+L 378.9 196.2 
+L 26.1 196.2 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 60.75 234 
+C 64.926949 234 68.933383 232.340481 71.886932 229.386932 
+C 74.840481 226.433383 76.5 222.426949 76.5 218.25 
+C 76.5 214.073051 74.840481 210.066617 71.886932 207.113068 
+C 68.933383 204.159519 64.926949 202.5 60.75 202.5 
+C 56.573051 202.5 52.566617 204.159519 49.613068 207.113068 
+C 46.659519 210.066617 45 214.073051 45 218.25 
+C 45 222.426949 46.659519 226.433383 49.613068 229.386932 
+C 52.566617 232.340481 56.573051 234 60.75 234 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 60.75 228.33 
+C 63.423247 228.33 65.987365 227.267908 67.877636 225.377636 
+C 69.767908 223.487365 70.83 220.923247 70.83 218.25 
+C 70.83 215.576753 69.767908 213.012635 67.877636 211.122364 
+C 65.987365 209.232092 63.423247 208.17 60.75 208.17 
+C 58.076753 208.17 55.512635 209.232092 53.622364 211.122364 
+C 51.732092 213.012635 50.67 215.576753 50.67 218.25 
+C 50.67 220.923247 51.732092 223.487365 53.622364 225.377636 
+C 55.512635 227.267908 58.076753 228.33 60.75 228.33 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 123.75 234 
+C 127.926949 234 131.933383 232.340481 134.886932 229.386932 
+C 137.840481 226.433383 139.5 222.426949 139.5 218.25 
+C 139.5 214.073051 137.840481 210.066617 134.886932 207.113068 
+C 131.933383 204.159519 127.926949 202.5 123.75 202.5 
+C 119.573051 202.5 115.566617 204.159519 112.613068 207.113068 
+C 109.659519 210.066617 108 214.073051 108 218.25 
+C 108 222.426949 109.659519 226.433383 112.613068 229.386932 
+C 115.566617 232.340481 119.573051 234 123.75 234 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 123.75 228.33 
+C 126.423247 228.33 128.987365 227.267908 130.877636 225.377636 
+C 132.767908 223.487365 133.83 220.923247 133.83 218.25 
+C 133.83 215.576753 132.767908 213.012635 130.877636 211.122364 
+C 128.987365 209.232092 126.423247 208.17 123.75 208.17 
+C 121.076753 208.17 118.512635 209.232092 116.622364 211.122364 
+C 114.732092 213.012635 113.67 215.576753 113.67 218.25 
+C 113.67 220.923247 114.732092 223.487365 116.622364 225.377636 
+C 118.512635 227.267908 121.076753 228.33 123.75 228.33 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 174.15 234 
+C 178.326949 234 182.333383 232.340481 185.286932 229.386932 
+C 188.240481 226.433383 189.9 222.426949 189.9 218.25 
+C 189.9 214.073051 188.240481 210.066617 185.286932 207.113068 
+C 182.333383 204.159519 178.326949 202.5 174.15 202.5 
+C 169.973051 202.5 165.966617 204.159519 163.013068 207.113068 
+C 160.059519 210.066617 158.4 214.073051 158.4 218.25 
+C 158.4 222.426949 160.059519 226.433383 163.013068 229.386932 
+C 165.966617 232.340481 169.973051 234 174.15 234 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 174.15 228.33 
+C 176.823247 228.33 179.387365 227.267908 181.277636 225.377636 
+C 183.167908 223.487365 184.23 220.923247 184.23 218.25 
+C 184.23 215.576753 183.167908 213.012635 181.277636 211.122364 
+C 179.387365 209.232092 176.823247 208.17 174.15 208.17 
+C 171.476753 208.17 168.912635 209.232092 167.022364 211.122364 
+C 165.132092 213.012635 164.07 215.576753 164.07 218.25 
+C 164.07 220.923247 165.132092 223.487365 167.022364 225.377636 
+C 168.912635 227.267908 171.476753 228.33 174.15 228.33 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 218.25 234 
+C 222.426949 234 226.433383 232.340481 229.386932 229.386932 
+C 232.340481 226.433383 234 222.426949 234 218.25 
+C 234 214.073051 232.340481 210.066617 229.386932 207.113068 
+C 226.433383 204.159519 222.426949 202.5 218.25 202.5 
+C 214.073051 202.5 210.066617 204.159519 207.113068 207.113068 
+C 204.159519 210.066617 202.5 214.073051 202.5 218.25 
+C 202.5 222.426949 204.159519 226.433383 207.113068 229.386932 
+C 210.066617 232.340481 214.073051 234 218.25 234 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 218.25 228.33 
+C 220.923247 228.33 223.487365 227.267908 225.377636 225.377636 
+C 227.267908 223.487365 228.33 220.923247 228.33 218.25 
+C 228.33 215.576753 227.267908 213.012635 225.377636 211.122364 
+C 223.487365 209.232092 220.923247 208.17 218.25 208.17 
+C 215.576753 208.17 213.012635 209.232092 211.122364 211.122364 
+C 209.232092 213.012635 208.17 215.576753 208.17 218.25 
+C 208.17 220.923247 209.232092 223.487365 211.122364 225.377636 
+C 213.012635 227.267908 215.576753 228.33 218.25 228.33 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 268.65 234 
+C 272.826949 234 276.833383 232.340481 279.786932 229.386932 
+C 282.740481 226.433383 284.4 222.426949 284.4 218.25 
+C 284.4 214.073051 282.740481 210.066617 279.786932 207.113068 
+C 276.833383 204.159519 272.826949 202.5 268.65 202.5 
+C 264.473051 202.5 260.466617 204.159519 257.513068 207.113068 
+C 254.559519 210.066617 252.9 214.073051 252.9 218.25 
+C 252.9 222.426949 254.559519 226.433383 257.513068 229.386932 
+C 260.466617 232.340481 264.473051 234 268.65 234 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 268.65 228.33 
+C 271.323247 228.33 273.887365 227.267908 275.777636 225.377636 
+C 277.667908 223.487365 278.73 220.923247 278.73 218.25 
+C 278.73 215.576753 277.667908 213.012635 275.777636 211.122364 
+C 273.887365 209.232092 271.323247 208.17 268.65 208.17 
+C 265.976753 208.17 263.412635 209.232092 261.522364 211.122364 
+C 259.632092 213.012635 258.57 215.576753 258.57 218.25 
+C 258.57 220.923247 259.632092 223.487365 261.522364 225.377636 
+C 263.412635 227.267908 265.976753 228.33 268.65 228.33 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 331.65 234 
+C 335.826949 234 339.833383 232.340481 342.786932 229.386932 
+C 345.740481 226.433383 347.4 222.426949 347.4 218.25 
+C 347.4 214.073051 345.740481 210.066617 342.786932 207.113068 
+C 339.833383 204.159519 335.826949 202.5 331.65 202.5 
+C 327.473051 202.5 323.466617 204.159519 320.513068 207.113068 
+C 317.559519 210.066617 315.9 214.073051 315.9 218.25 
+C 315.9 222.426949 317.559519 226.433383 320.513068 229.386932 
+C 323.466617 232.340481 327.473051 234 331.65 234 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 331.65 228.33 
+C 334.323247 228.33 336.887365 227.267908 338.777636 225.377636 
+C 340.667908 223.487365 341.73 220.923247 341.73 218.25 
+C 341.73 215.576753 340.667908 213.012635 338.777636 211.122364 
+C 336.887365 209.232092 334.323247 208.17 331.65 208.17 
+C 328.976753 208.17 326.412635 209.232092 324.522364 211.122364 
+C 322.632092 213.012635 321.57 215.576753 321.57 218.25 
+C 321.57 220.923247 322.632092 223.487365 324.522364 225.377636 
+C 326.412635 227.267908 328.976753 228.33 331.65 228.33 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 33.66 215.1 
+C 37.001559 215.1 40.206706 213.772385 42.569545 211.409545 
+C 44.932385 209.046706 46.26 205.841559 46.26 202.5 
+C 46.26 199.158441 44.932385 195.953294 42.569545 193.590455 
+C 40.206706 191.227615 37.001559 189.9 33.66 189.9 
+C 30.318441 189.9 27.113294 191.227615 24.750455 193.590455 
+C 22.387615 195.953294 21.06 199.158441 21.06 202.5 
+C 21.06 205.841559 22.387615 209.046706 24.750455 211.409545 
+C 27.113294 213.772385 30.318441 215.1 33.66 215.1 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 33.66 210.06 
+C 35.664935 210.06 37.588024 209.263431 39.005727 207.845727 
+C 40.423431 206.428024 41.22 204.504935 41.22 202.5 
+C 41.22 200.495065 40.423431 198.571976 39.005727 197.154273 
+C 37.588024 195.736569 35.664935 194.94 33.66 194.94 
+C 31.655065 194.94 29.731976 195.736569 28.314273 197.154273 
+C 26.896569 198.571976 26.1 200.495065 26.1 202.5 
+C 26.1 204.504935 26.896569 206.428024 28.314273 207.845727 
+C 29.731976 209.263431 31.655065 210.06 33.66 210.06 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #b86b82"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 369.45 216.99 
+C 372.457403 216.99 375.342036 215.795146 377.468591 213.668591 
+C 379.595146 211.542036 380.79 208.657403 380.79 205.65 
+C 380.79 202.642597 379.595146 199.757964 377.468591 197.631409 
+C 375.342036 195.504854 372.457403 194.31 369.45 194.31 
+C 366.442597 194.31 363.557964 195.504854 361.431409 197.631409 
+C 359.304854 199.757964 358.11 202.642597 358.11 205.65 
+C 358.11 208.657403 359.304854 211.542036 361.431409 213.668591 
+C 363.557964 215.795146 366.442597 216.99 369.45 216.99 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 369.45 211.95 
+C 371.12078 211.95 372.723353 211.286192 373.904773 210.104773 
+C 375.086192 208.923353 375.75 207.32078 375.75 205.65 
+C 375.75 203.97922 375.086192 202.376647 373.904773 201.195227 
+C 372.723353 200.013808 371.12078 199.35 369.45 199.35 
+C 367.77922 199.35 366.176647 200.013808 364.995227 201.195227 
+C 363.813808 202.376647 363.15 203.97922 363.15 205.65 
+C 363.15 207.32078 363.813808 208.923353 364.995227 210.104773 
+C 366.176647 211.286192 367.77922 211.95 369.45 211.95 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #b86b82"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 33.66 196.2 
+L 33.66 161.55 
+L 60.75 136.35 
+L 322.2 136.35 
+L 375.75 158.4 
+L 375.75 196.2 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #b86b82; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 60.75 136.35 
+L 322.2 136.35 
+L 315.9 144.54 
+L 67.05 144.54 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 73.35 147.06 
+L 101.7 147.06 
+L 101.7 135.72 
+L 73.35 135.72 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 309.6 108 
+L 308.935244 103.572526 
+L 306.948771 99.19696 
+L 303.66387 94.924602 
+L 299.119053 90.805541 
+L 293.367604 86.88807 
+L 286.476954 83.218116 
+L 278.527889 79.838707 
+L 269.613605 76.789464 
+L 259.838613 74.106136 
+L 249.317517 71.820182 
+L 238.173667 69.958403 
+L 226.537714 68.542628 
+L 214.546078 67.589454 
+L 202.339352 67.110057 
+L 190.060648 67.110057 
+L 177.853922 67.589454 
+L 165.862286 68.542628 
+L 154.226333 69.958403 
+L 143.082483 71.820182 
+L 132.561387 74.106136 
+L 122.786395 76.789464 
+L 113.872111 79.838707 
+L 105.923046 83.218116 
+L 99.032396 86.88807 
+L 93.280947 90.805541 
+L 88.73613 94.924602 
+L 85.451229 99.19696 
+L 83.464756 103.572526 
+L 82.8 108 
+L 309.6 108 
+L 309.6 136.35 
+L 82.8 136.35 
+L 82.8 108 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #b86b82; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 292.749467 90.839159 
+L 283.865082 85.781717 
+L 272.822091 81.271364 
+L 259.89241 77.419158 
+L 245.394411 74.319953 
+L 229.685082 72.050064 
+L 213.151239 70.665381 
+L 196.2 70.2 
+L 179.248761 70.665381 
+L 162.714918 72.050064 
+L 147.005589 74.319953 
+L 132.50759 77.419158 
+L 119.577909 81.271364 
+L 108.534918 85.781717 
+L 99.650533 90.839159 
+L 99.650533 108 
+L 292.749467 108 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #e8afc0; opacity: 0.7"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 208.8 99.18 
+C 211.473247 99.18 214.037365 98.117908 215.927636 96.227636 
+C 217.817908 94.337365 218.88 91.773247 218.88 89.1 
+C 218.88 86.426753 217.817908 83.862635 215.927636 81.972364 
+C 214.037365 80.082092 211.473247 79.02 208.8 79.02 
+C 206.126753 79.02 203.562635 80.082092 201.672364 81.972364 
+C 199.782092 83.862635 198.72 86.426753 198.72 89.1 
+C 198.72 91.773247 199.782092 94.337365 201.672364 96.227636 
+C 203.562635 98.117908 206.126753 99.18 208.8 99.18 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 221.4 79.65 
+L 237.15 79.65 
+L 237.15 75.87 
+L 221.4 75.87 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #4f2632"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 120.6 104.85 
+L 125.64 104.85 
+L 125.64 98.55 
+L 120.6 98.55 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 128.79 104.85 
+L 133.83 104.85 
+L 133.83 98.55 
+L 128.79 98.55 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 136.98 104.85 
+L 142.02 104.85 
+L 142.02 98.55 
+L 136.98 98.55 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 297 120.6 
+L 312.75 120.6 
+L 312.75 95.4 
+L 297 95.4 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #6e3548"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 313.440999 113.627737 
+L 513.538303 89.058877 
+L 512.156305 77.803404 
+L 312.059001 102.372263 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #d88fa8; stroke: #8c4d5f; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 431.557774 104.75224 
+C 434.565178 104.75224 437.44981 103.557386 439.576365 101.43083 
+C 441.70292 99.304275 442.897774 96.419643 442.897774 93.41224 
+C 442.897774 90.404836 441.70292 87.520204 439.576365 85.393649 
+C 437.44981 83.267094 434.565178 82.07224 431.557774 82.07224 
+C 428.550371 82.07224 425.665739 83.267094 423.539183 85.393649 
+C 421.412628 87.520204 420.217774 90.404836 420.217774 93.41224 
+C 420.217774 96.419643 421.412628 99.304275 423.539183 101.43083 
+C 425.665739 103.557386 428.550371 104.75224 431.557774 104.75224 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #8c4d5f"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 483.633733 78.131879 
+L 511.772417 74.676883 
+L 513.922192 92.185397 
+L 485.783508 95.640393 
+z
+" clip-path="url(#p62367dc56a)" style="fill: #8c4d5f; stroke: #6e3548; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p62367dc56a">
+   <rect x="7.2" y="7.2" width="504" height="252"/>
+  </clipPath>
+ </defs>
+</svg>
+</div>
+</div>
+
+<script>
+"use strict";
+
+// ============================================================================
+// EMBEDDED DATA
+// ============================================================================
+const DATA = {"weapons": {"m777": {"name": "M777A2 Howitzer", "designation": "M777A2", "type": "towed_tube", "manufacturer": "BAE Systems Global Combat Systems", "origin": "United States", "year_adopted": 2005, "in_service_count": "~2,500 worldwide; US Army 391 + ANG 518 (2025)", "caliber_mm": 155, "barrel_length_calibers": 39, "muzzle_velocity_ms": 827, "elevation_range_deg": [-5, 71], "munitions": [{"name": "M107", "full_name": "M107 HE", "type": "HE", "max_range_km": 24.7, "cep_m": 267, "warhead_kg": 15.0, "notes": "Standard high-explosive round, baseline range", "sources": [{"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}, {"publisher": "Army-Technology.com", "title": "M777 155mm Ultralightweight Field Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/ufh/", "note": ""}]}, {"name": "M549A1 RAP", "full_name": "M549A1 Rocket-Assisted Projectile", "type": "HE-RAP", "max_range_km": 30.0, "cep_m": 320, "warhead_kg": 11.4, "notes": "Extended-range rocket-assisted", "sources": [{"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}]}, {"name": "M982 Excalibur", "full_name": "M982A1 Excalibur Ib GPS-guided", "type": "GPS-guided", "max_range_km": 40.0, "cep_m": 2.0, "warhead_kg": 10.0, "notes": "GPS+INS guided. Combat CEP <2m, ~1m in PD mode. Effectiveness in Ukraine collapsed from 70% to 6% under Russian EW within 6 weeks of fielding.", "sources": [{"publisher": "Wikipedia", "title": "M982 Excalibur", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M982_Excalibur", "note": "Source for the 70%-to-6% Excalibur effectiveness collapse against Russian EW jamming within six weeks of fielding in Ukraine."}, {"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}]}, {"name": "BONUS", "full_name": "Bofors BONUS sensor-fuzed", "type": "Sensor-fuzed", "max_range_km": 35.0, "cep_m": 10.0, "warhead_kg": 6.5, "notes": "Two top-attack EFP submunitions, anti-armor", "sources": [{"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}]}, {"name": "M1156 PGK", "full_name": "Precision Guidance Kit (course-correcting fuze)", "type": "GPS-corrected", "max_range_km": 24.7, "cep_m": 30.0, "warhead_kg": 15.0, "notes": "Bolt-on guidance fuze for standard HE rounds", "sources": [{"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}]}], "crew": 8, "rounds_onboard": 0, "rate_of_fire_sustained_rpm": 2.0, "rate_of_fire_burst_rpm": 5.0, "rounds_per_engagement": 3, "combat_weight_kg": 4218, "max_road_speed_kmh": 88, "operational_range_km": 400, "emplacement_time_s": 180, "displacement_time_s": 120, "tau_t_baseline_min": 1.5, "fire_control_system": "GDLS Towed Artillery Digitization (TAD) / DFCS", "digital_fire_control": true, "typical_engagement_range_km": 20.0, "primary_precision_munition": "M982 Excalibur", "notes": "Titanium-aluminum construction reduces weight 3,175 kg vs M198. Air-portable: V-22 Osprey external sling, CH-47 internal/external, C-130 internal. BAE reopening Sheffield production line in 2025. M777ER tested 55-cal barrel for 70 km range.", "operational_lessons_ukraine": "198 systems delivered (US 108, Canada 4, Australia 6, plus replenishments). Effective for accuracy vs older Soviet-pattern systems; vulnerable to drone spotting and shrapnel; barrels wear under high-volume fire. Excalibur effectiveness collapsed from 70% to 6% under Russian EW jamming within 6 weeks of arrival.", "sources": [{"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}, {"publisher": "Army-Technology.com", "title": "M777 155mm Ultralightweight Field Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/ufh/", "note": ""}, {"publisher": "Wikipedia", "title": "M777 howitzer", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M777_howitzer", "note": "Cross-reference for inventory figures."}, {"publisher": "Global Military", "title": "M777 Howitzer: Towed Artillery Specs and Operators", "author": "", "year": "2026", "url": "https://www.globalmilitary.net/vehicles/m777/", "note": ""}, {"publisher": "DSIAC (Defense Systems Information Analysis Center)", "title": "M777A2 Extended Range Howitzer Program Looking to Demonstrate 70KM Range", "author": "", "year": "2017", "url": "https://dsiac.dtic.mil/articles/m777a2-extend-range-howitzer-program-looking-to-demonstrate-70km-range/", "note": "Source for M777ER 55-caliber barrel program."}, {"publisher": "US Army JPEO Armaments and Ammunition · PM TAS", "title": "M777A2 Howitzer Program Office", "author": "", "year": "2024", "url": "https://jpeoaa.army.mil/Project-Offices/PM-TAS/Products/M777A2/", "note": ""}, {"publisher": "Royal United Services Institute", "title": "Russia's Artillery War in Ukraine: Challenges and Innovations", "author": "Cranny-Evans, Sam", "year": "2023", "url": "https://www.rusi.org/explore-our-research/publications/commentary/russias-artillery-war-ukraine-challenges-and-innovations", "note": "Source for the 3-min vs 30-min Russian targeting cycle benchmark and the 75-sec time-of-flight figure for 155mm at 25km used to calibrate the simulation's ballistic model."}]}, "m109": {"name": "M109A7 Paladin", "designation": "M109A7 (PIM)", "type": "tracked_sp_tube", "manufacturer": "BAE Systems Land & Armaments", "origin": "United States", "year_adopted": 2014, "in_service_count": "~300 in US service; 580 procurement target", "caliber_mm": 155, "barrel_length_calibers": 39, "muzzle_velocity_ms": 827, "elevation_range_deg": [-3, 75], "munitions": [{"name": "M107", "full_name": "M107 HE", "type": "HE", "max_range_km": 22.0, "cep_m": 267, "warhead_kg": 15.0, "notes": "Standard high-explosive", "sources": [{"publisher": "Army-Technology.com", "title": "Paladin M109A7 155mm Artillery System", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/paladin-m109a7-155mm-artillery-system/", "note": ""}]}, {"name": "M549A1 RAP", "full_name": "M549A1 Rocket-Assisted Projectile", "type": "HE-RAP", "max_range_km": 30.0, "cep_m": 320, "warhead_kg": 11.4, "notes": "Extended-range", "sources": [{"publisher": "Army-Technology.com", "title": "Paladin M109A7 155mm Artillery System", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/paladin-m109a7-155mm-artillery-system/", "note": ""}]}, {"name": "M982 Excalibur", "full_name": "M982A1 Excalibur Ib", "type": "GPS-guided", "max_range_km": 40.0, "cep_m": 2.0, "warhead_kg": 10.0, "notes": "Compatible with M109A7 fire control", "sources": [{"publisher": "Wikipedia", "title": "M982 Excalibur", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M982_Excalibur", "note": "Source for the 70%-to-6% Excalibur effectiveness collapse against Russian EW jamming within six weeks of fielding in Ukraine."}]}, {"name": "M1156 PGK", "full_name": "Precision Guidance Kit", "type": "GPS-corrected", "max_range_km": 22.0, "cep_m": 30.0, "warhead_kg": 15.0, "notes": "Course-correcting fuze", "sources": [{"publisher": "Army-Technology.com", "title": "Paladin M109A7 155mm Artillery System", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/paladin-m109a7-155mm-artillery-system/", "note": ""}]}], "crew": 4, "rounds_onboard": 39, "rate_of_fire_sustained_rpm": 1.0, "rate_of_fire_burst_rpm": 4.0, "rounds_per_engagement": 4, "combat_weight_kg": 38101, "max_road_speed_kmh": 61, "operational_range_km": 300, "emplacement_time_s": 60, "displacement_time_s": 45, "tau_t_baseline_min": 1.0, "fire_control_system": "Automatic Fire Control System (AFCS) / Paladin Digital Fire Control", "digital_fire_control": true, "typical_engagement_range_km": 18.0, "primary_precision_munition": "M982 Excalibur", "notes": "Latest variant of M109 family in service since 1963. Shares Bradley chassis components: 600-675 hp Detroit Diesel V903, HMPT-800 transmission. 600V onboard power for electric rammer. M992A3 CAT ammunition carrier companion. M109-52 prototype (52-cal barrel) announced by BAE in 2025 targeting 60+ km range.", "operational_lessons_ukraine": "18 M109A6 delivered to Ukraine 2023. Spare parts and ammunition logistics dependency. Shoot-and-scoot critical given Russian counter-battery cycle.", "sources": [{"publisher": "BAE Systems", "title": "M109A7 Paladin Self-Propelled Howitzer", "author": "", "year": "2025", "url": "https://www.baesystems.com/en-us/product/m109a7", "note": ""}, {"publisher": "Army Recognition", "title": "M109A7 SPH Paladin 155mm Self-Propelled Howitzer", "author": "", "year": "2025", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/self-propelled-howitzers/m109a7-155mm-self-propelled-howitzer-technical-data-sheet-specifications-information-description-int", "note": ""}, {"publisher": "Army-Technology.com", "title": "Paladin M109A7 155mm Artillery System", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/paladin-m109a7-155mm-artillery-system/", "note": ""}, {"publisher": "Calibre Defence", "title": "US Army orders 40 additional M109A7 Paladins", "author": "Cranny-Evans, Sam", "year": "2026", "url": "https://www.calibredefence.co.uk/us-army-orders-40-additional-m109a7-paladins/", "note": ""}, {"publisher": "Defense Feeds", "title": "M109 Paladin: America's Powerful Self-Propelled Howitzer", "author": "", "year": "2026", "url": "https://defensefeeds.com/military-tech/army/self-propelled-howitzers/m109-paladin/", "note": "Source for BAE M109-52 prototype announcement (2025) targeting 60+ km range."}, {"publisher": "Wikipedia", "title": "M109 howitzer", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M109_howitzer", "note": ""}]}, "himars": {"name": "M142 HIMARS", "designation": "M142", "type": "wheeled_mlrs", "manufacturer": "Lockheed Martin Missiles and Fire Control", "origin": "United States", "year_adopted": 2010, "in_service_count": "750+ delivered worldwide (Lockheed Martin, Nov 2025)", "caliber_mm": 227, "barrel_length_calibers": 0, "muzzle_velocity_ms": 0, "elevation_range_deg": [0, 60], "munitions": [{"name": "M31A2 GMLRS-U", "full_name": "M31A2 Guided MLRS Unitary", "type": "GMLRS", "max_range_km": 92.0, "cep_m": 2.5, "warhead_kg": 91.0, "notes": "200 lb HE blast/fragmentation, multi-mode fuze (point detonation, delay, height of burst)", "sources": [{"publisher": "The Defense Post", "title": "The Sniper of Artillery: Ultimate Guide to the M142 HIMARS", "author": "", "year": "2025", "url": "https://thedefensepost.com/2025/07/15/m142-himars-guide/", "note": "Source for 90-second counter-battery radar response time and 5-10 minute reload window."}, {"publisher": "Lockheed Martin", "title": "High Mobility Artillery Rocket System (HIMARS) product page", "author": "", "year": "2025", "url": "https://www.lockheedmartin.com/en-us/products/himars.html", "note": ""}]}, {"name": "M30A2 GMLRS-AW", "full_name": "GMLRS Alternative Warhead", "type": "GMLRS", "max_range_km": 92.0, "cep_m": 2.5, "warhead_kg": 91.0, "notes": "Pre-formed fragmenting warhead for area effects, replaces M30 DPICM submunitions", "sources": [{"publisher": "The Defense Post", "title": "The Sniper of Artillery: Ultimate Guide to the M142 HIMARS", "author": "", "year": "2025", "url": "https://thedefensepost.com/2025/07/15/m142-himars-guide/", "note": "Source for 90-second counter-battery radar response time and 5-10 minute reload window."}]}, {"name": "ER GMLRS", "full_name": "Extended Range GMLRS", "type": "GMLRS-ER", "max_range_km": 150.0, "cep_m": 4.0, "warhead_kg": 91.0, "notes": "Doubles range while retaining precision; in production", "sources": [{"publisher": "Army Recognition", "title": "U.S. Lockheed Martin HIMARS Fleet Hits 750 Units Operating in 10 Nations Worldwide", "author": "", "year": "2025", "url": "https://www.armyrecognition.com/news/army-news/2025/u-s-lockheed-martin-himars-fleet-hits-750-units-operating-in-10-nations-worldwide", "note": "Cites PrSM Increment 1 Milestone C July 2025 and the 750-unit production milestone as of November 2025."}]}, {"name": "GLSDB", "full_name": "Ground Launched Small Diameter Bomb", "type": "winged-glide", "max_range_km": 150.0, "cep_m": 1.0, "warhead_kg": 93.0, "notes": "GBU-39 SDB strapped to M26 rocket motor; U-turn capability for terminal attack", "sources": [{"publisher": "Wikipedia", "title": "M142 HIMARS", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M142_HIMARS", "note": ""}]}, {"name": "ATACMS Block IV", "full_name": "MGM-140E ATACMS Block IV", "type": "ballistic-missile", "max_range_km": 300.0, "cep_m": 9.0, "warhead_kg": 227.0, "notes": "One missile per pod; legacy long-range strike", "sources": [{"publisher": "Wikipedia", "title": "M142 HIMARS", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M142_HIMARS", "note": ""}]}, {"name": "PrSM Inc 1", "full_name": "Precision Strike Missile Increment 1", "type": "ballistic-missile", "max_range_km": 499.0, "cep_m": 10.0, "warhead_kg": 200.0, "notes": "2 missiles per pod (vs 1 ATACMS). Milestone C July 2025; modular open architecture for future seekers/multi-domain. Replaces ATACMS as theater strike centerpiece.", "sources": [{"publisher": "Army Recognition", "title": "U.S. Lockheed Martin HIMARS Fleet Hits 750 Units Operating in 10 Nations Worldwide", "author": "", "year": "2025", "url": "https://www.armyrecognition.com/news/army-news/2025/u-s-lockheed-martin-himars-fleet-hits-750-units-operating-in-10-nations-worldwide", "note": "Cites PrSM Increment 1 Milestone C July 2025 and the 750-unit production milestone as of November 2025."}]}], "crew": 3, "rounds_onboard": 6, "rate_of_fire_sustained_rpm": 0.6, "rate_of_fire_burst_rpm": 6.0, "rounds_per_engagement": 6, "combat_weight_kg": 16250, "max_road_speed_kmh": 85, "operational_range_km": 480, "emplacement_time_s": 30, "displacement_time_s": 30, "tau_t_baseline_min": 0.75, "fire_control_system": "Improved Fire Control System (IFCS) / Common Fire Control System", "digital_fire_control": true, "typical_engagement_range_km": 70.0, "primary_precision_munition": "M31A2 GMLRS-Unitary", "notes": "C-130 transportable on FMTV M1140 6x6 chassis. Sapphire-laminated polycarbonate cab windows. Pod-interchangeable with M270A2. Reload 5-10 min from M1148 resupply vehicle. Counter-battery radar arrival ~90 sec post-launch drives 30-sec displacement discipline. Camden, AR production line. GMARS 2-pod variant with Rheinmetall on HX 8x8 chassis announced 2024.", "operational_lessons_ukraine": "Decisive against Russian C2 nodes, ammunition depots, and bridges (Antonivka, Chonhar, Crimea Bridge). Belgorod and Kursk strikes 2024-25 after restrictions lifted. First FPV-drone HIMARS kill confirmed May 2025. Wooden decoys deployed by Russia as countermeasure with limited success against ISR overhead.", "sources": [{"publisher": "Lockheed Martin", "title": "High Mobility Artillery Rocket System (HIMARS) product page", "author": "", "year": "2025", "url": "https://www.lockheedmartin.com/en-us/products/himars.html", "note": ""}, {"publisher": "Army Recognition", "title": "U.S. Lockheed Martin HIMARS Fleet Hits 750 Units Operating in 10 Nations Worldwide", "author": "", "year": "2025", "url": "https://www.armyrecognition.com/news/army-news/2025/u-s-lockheed-martin-himars-fleet-hits-750-units-operating-in-10-nations-worldwide", "note": "Cites PrSM Increment 1 Milestone C July 2025 and the 750-unit production milestone as of November 2025."}, {"publisher": "The Defense Post", "title": "The Sniper of Artillery: Ultimate Guide to the M142 HIMARS", "author": "", "year": "2025", "url": "https://thedefensepost.com/2025/07/15/m142-himars-guide/", "note": "Source for 90-second counter-battery radar response time and 5-10 minute reload window."}, {"publisher": "Wikipedia", "title": "M142 HIMARS", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M142_HIMARS", "note": ""}]}, "msta": {"name": "2S33 Msta-SM2", "designation": "2S19M2 / 2S33", "type": "tracked_sp_tube", "manufacturer": "Uraltransmash (Yekaterinburg)", "origin": "Russia", "year_adopted": 2013, "in_service_count": "~300 2S19/M1 + 300 2S19M2/2S33 (2024)", "caliber_mm": 152.4, "barrel_length_calibers": 60, "muzzle_velocity_ms": 828, "elevation_range_deg": [-3, 68], "munitions": [{"name": "OF-45", "full_name": "OF-45 HE-FRAG", "type": "HE-FRAG", "max_range_km": 24.7, "cep_m": 300, "warhead_kg": 43.56, "notes": "Standard HE-FRAG, 6.88 kg TNT", "sources": [{"publisher": "Army-Technology.com", "title": "MSTA-S 2S19 152mm Self-Propelled Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/mstas/", "note": ""}, {"publisher": "Wikipedia", "title": "2S19 Msta-S", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/2S19_Msta-S", "note": ""}]}, {"name": "OF-61", "full_name": "OF-61 base-bleed HE-FRAG", "type": "HE-FRAG-BB", "max_range_km": 28.9, "cep_m": 320, "warhead_kg": 42.86, "notes": "Base-bleed extended range", "sources": [{"publisher": "Wikipedia", "title": "2S19 Msta-S", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/2S19_Msta-S", "note": ""}]}, {"name": "3OF72", "full_name": "3OF72 extended-range", "type": "HE-FRAG", "max_range_km": 30.0, "cep_m": 300, "warhead_kg": 42.0, "notes": "Standard extended-range round on M2 variant", "sources": [{"publisher": "Army Recognition", "title": "Has the Russian 2S19 Msta-SM2 self-propelled howitzer proved its value in Ukraine?", "author": "Kazanin, M.", "year": "2025", "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/has-the-russian-2s19-msta-sm2-self-propelled-howitzer-proved-its-value-in-ukraine", "note": ""}]}, {"name": "Krasnopol-M2", "full_name": "2K25 Krasnopol-M2 laser-guided", "type": "laser-SAL", "max_range_km": 43.0, "cep_m": 1.0, "warhead_kg": 11.0, "notes": "Semi-active laser homing, requires UAV laser designator (Orlan-30 typical). 3-5m CEP in operational use; >40km range. Used integrated with reconnaissance-fire complex.", "sources": [{"publisher": "Army Recognition", "title": "Has the Russian 2S19 Msta-SM2 self-propelled howitzer proved its value in Ukraine?", "author": "Kazanin, M.", "year": "2025", "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/has-the-russian-2s19-msta-sm2-self-propelled-howitzer-proved-its-value-in-ukraine", "note": ""}, {"publisher": "Royal United Services Institute", "title": "Russia's Artillery War in Ukraine: Challenges and Innovations", "author": "Cranny-Evans, Sam", "year": "2023", "url": "https://www.rusi.org/explore-our-research/publications/commentary/russias-artillery-war-ukraine-challenges-and-innovations", "note": "Source for the 3-min vs 30-min Russian targeting cycle benchmark and the 75-sec time-of-flight figure for 155mm at 25km used to calibrate the simulation's ballistic model."}]}, {"name": "3RB30", "full_name": "3RB30 jammer projectile", "type": "EW", "max_range_km": 20.0, "cep_m": null, "warhead_kg": 20.0, "notes": "RF jammer payload, disrupts enemy comms", "sources": [{"publisher": "Army-Technology.com", "title": "MSTA-S 2S19 152mm Self-Propelled Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/mstas/", "note": ""}]}], "crew": 5, "rounds_onboard": 50, "rate_of_fire_sustained_rpm": 1.0, "rate_of_fire_burst_rpm": 10.0, "rounds_per_engagement": 5, "combat_weight_kg": 42000, "max_road_speed_kmh": 60, "operational_range_km": 500, "emplacement_time_s": 75, "displacement_time_s": 60, "tau_t_baseline_min": 2.5, "fire_control_system": "Uspekh-S Automated Guidance and Fire Control System (AGFCS)", "digital_fire_control": true, "typical_engagement_range_km": 20.0, "primary_precision_munition": "Krasnopol-M2", "notes": "Hull derived from T-80 tank, powered by T-72-derivative V-84A diesel (780-840 hp). Automatic loader handles full 152mm rounds. AP-18D 21hp gas turbine APU for turret operation engine-off. Backbone of Russian artillery in Ukraine. M2 variant adds Uspekh-S AGFCS, GPS/GLONASS, drone-data integration (Orlan-10/30, Forpost-Ru).", "operational_lessons_ukraine": "246 2S19 lost (194 destroyed) and 54 2S19M2 lost (33 destroyed) in Ukraine through August 2025 per Oryx OSINT. Backbone of Russian fires complex; reconnaissance-fire pairing with Orlan-30 + Krasnopol cited by RUSI as enabling 3-min targeting cycles when integrated, vs 30 min when not.", "sources": [{"publisher": "Wikipedia", "title": "2S19 Msta-S", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/2S19_Msta-S", "note": ""}, {"publisher": "Army-Technology.com", "title": "MSTA-S 2S19 152mm Self-Propelled Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/mstas/", "note": ""}, {"publisher": "Army Recognition", "title": "Has the Russian 2S19 Msta-SM2 self-propelled howitzer proved its value in Ukraine?", "author": "Kazanin, M.", "year": "2025", "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/has-the-russian-2s19-msta-sm2-self-propelled-howitzer-proved-its-value-in-ukraine", "note": ""}, {"publisher": "Royal United Services Institute", "title": "Russia's Artillery War in Ukraine: Challenges and Innovations", "author": "Cranny-Evans, Sam", "year": "2023", "url": "https://www.rusi.org/explore-our-research/publications/commentary/russias-artillery-war-ukraine-challenges-and-innovations", "note": "Source for the 3-min vs 30-min Russian targeting cycle benchmark and the 75-sec time-of-flight figure for 155mm at 25km used to calibrate the simulation's ballistic model."}, {"publisher": "Oryx", "title": "Documented combat losses · 2S19 and 2S19M2 in Ukraine", "author": "", "year": "2025", "url": "https://www.oryxspioenkop.com", "note": "OSINT documentation of Russian artillery losses through August 2025: 246 2S19 (194 destroyed) and 54 2S19M2 (33 destroyed)."}]}}, "platform_order": ["m777", "m109", "himars", "msta"], "presets": {"rusi_integrated": {"label": "RUSI · Russian RFC integrated (3-min cycle)", "description": "Reconnaissance-fire complex with Orlan-30 + Krasnopol. RUSI Cranny-Evans 2023: 3-minute cycle when integrated. Effectively the physical floor.", "tau_t_min": 1.0, "tau_p_min": 2.0, "td_min": 7.0, "p0": 0.7, "ew_environment": "benign"}, "rusi_not_integrated": {"label": "RUSI · Russian non-integrated (30-min cycle)", "description": "Same systems, but without RFC integration. RUSI: targeting cycle stretches to 30 minutes when sensor-shooter loop is not closed.", "tau_t_min": 3.0, "tau_p_min": 27.0, "td_min": 7.0, "p0": 0.7, "ew_environment": "benign"}, "us_fscm_baseline": {"label": "US FSCM-bound · paper baseline", "description": "Contemporary FSCM clearance overhead per Field Artillery Association documentation: ~25 minutes against shoot-and-scoot targets with T_d ~ 7 minutes.", "tau_t_min": 3.0, "tau_p_min": 25.0, "td_min": 7.0, "p0": 0.7, "ew_environment": "benign"}, "ukraine_himars_2022": {"label": "Ukraine 2022 · HIMARS pre-EW saturation", "description": "Initial HIMARS deployment in Ukraine, summer 2022. Excalibur 70% effective. Russian counter-fire cycle still developing.", "tau_t_min": 1.5, "tau_p_min": 3.0, "td_min": 10.0, "p0": 0.7, "ew_environment": "benign"}, "ukraine_himars_2024": {"label": "Ukraine 2024 · HIMARS post-EW adaptation", "description": "Russian EW saturation degrades GPS-guided munitions. Excalibur effectiveness collapsed to 6% within 6 weeks of fielding. GMLRS effectiveness reduced.", "tau_t_min": 1.5, "tau_p_min": 3.0, "td_min": 10.0, "p0": 0.7, "ew_environment": "saturation"}, "static_target": {"label": "Static target · K → 0 (no perishability)", "description": "Hardened structure, fixed bridge, ammunition depot. T_d → infinity, K → 0. Coordination tax does not bite. Negative case demonstrating framework boundary.", "tau_t_min": 3.0, "tau_p_min": 25.0, "td_min": 60.0, "p0": 0.85, "ew_environment": "benign"}, "shoot_scoot": {"label": "Shoot-and-scoot tube artillery · T_d 5 min", "description": "Mobile self-propelled gun displaces within 60 seconds of fire mission. Aggressive perishability typical of Russian counter-battery posture.", "tau_t_min": 2.0, "tau_p_min": 15.0, "td_min": 5.0, "p0": 0.7, "ew_environment": "moderate"}}, "sources": [{"publisher": "Army Recognition", "title": "M777A2 LW155 Lightweight 155mm Howitzer Technical Data Sheet", "author": "", "year": "2024", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/towed-howitzer-guns/m777a2-lw155", "note": ""}, {"publisher": "Army-Technology.com", "title": "M777 155mm Ultralightweight Field Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/ufh/", "note": ""}, {"publisher": "Wikipedia", "title": "M777 howitzer", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M777_howitzer", "note": "Cross-reference for inventory figures."}, {"publisher": "Global Military", "title": "M777 Howitzer: Towed Artillery Specs and Operators", "author": "", "year": "2026", "url": "https://www.globalmilitary.net/vehicles/m777/", "note": ""}, {"publisher": "DSIAC (Defense Systems Information Analysis Center)", "title": "M777A2 Extended Range Howitzer Program Looking to Demonstrate 70KM Range", "author": "", "year": "2017", "url": "https://dsiac.dtic.mil/articles/m777a2-extend-range-howitzer-program-looking-to-demonstrate-70km-range/", "note": "Source for M777ER 55-caliber barrel program."}, {"publisher": "US Army JPEO Armaments and Ammunition · PM TAS", "title": "M777A2 Howitzer Program Office", "author": "", "year": "2024", "url": "https://jpeoaa.army.mil/Project-Offices/PM-TAS/Products/M777A2/", "note": ""}, {"publisher": "Royal United Services Institute", "title": "Russia's Artillery War in Ukraine: Challenges and Innovations", "author": "Cranny-Evans, Sam", "year": "2023", "url": "https://www.rusi.org/explore-our-research/publications/commentary/russias-artillery-war-ukraine-challenges-and-innovations", "note": "Source for the 3-min vs 30-min Russian targeting cycle benchmark and the 75-sec time-of-flight figure for 155mm at 25km used to calibrate the simulation's ballistic model."}, {"publisher": "Wikipedia", "title": "M982 Excalibur", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M982_Excalibur", "note": "Source for the 70%-to-6% Excalibur effectiveness collapse against Russian EW jamming within six weeks of fielding in Ukraine."}, {"publisher": "BAE Systems", "title": "M109A7 Paladin Self-Propelled Howitzer", "author": "", "year": "2025", "url": "https://www.baesystems.com/en-us/product/m109a7", "note": ""}, {"publisher": "Army Recognition", "title": "M109A7 SPH Paladin 155mm Self-Propelled Howitzer", "author": "", "year": "2025", "url": "https://www.armyrecognition.com/military-products/army/artillery-vehicles-and-weapons/self-propelled-howitzers/m109a7-155mm-self-propelled-howitzer-technical-data-sheet-specifications-information-description-int", "note": ""}, {"publisher": "Army-Technology.com", "title": "Paladin M109A7 155mm Artillery System", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/paladin-m109a7-155mm-artillery-system/", "note": ""}, {"publisher": "Calibre Defence", "title": "US Army orders 40 additional M109A7 Paladins", "author": "Cranny-Evans, Sam", "year": "2026", "url": "https://www.calibredefence.co.uk/us-army-orders-40-additional-m109a7-paladins/", "note": ""}, {"publisher": "Defense Feeds", "title": "M109 Paladin: America's Powerful Self-Propelled Howitzer", "author": "", "year": "2026", "url": "https://defensefeeds.com/military-tech/army/self-propelled-howitzers/m109-paladin/", "note": "Source for BAE M109-52 prototype announcement (2025) targeting 60+ km range."}, {"publisher": "Wikipedia", "title": "M109 howitzer", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M109_howitzer", "note": ""}, {"publisher": "Lockheed Martin", "title": "High Mobility Artillery Rocket System (HIMARS) product page", "author": "", "year": "2025", "url": "https://www.lockheedmartin.com/en-us/products/himars.html", "note": ""}, {"publisher": "Army Recognition", "title": "U.S. Lockheed Martin HIMARS Fleet Hits 750 Units Operating in 10 Nations Worldwide", "author": "", "year": "2025", "url": "https://www.armyrecognition.com/news/army-news/2025/u-s-lockheed-martin-himars-fleet-hits-750-units-operating-in-10-nations-worldwide", "note": "Cites PrSM Increment 1 Milestone C July 2025 and the 750-unit production milestone as of November 2025."}, {"publisher": "The Defense Post", "title": "The Sniper of Artillery: Ultimate Guide to the M142 HIMARS", "author": "", "year": "2025", "url": "https://thedefensepost.com/2025/07/15/m142-himars-guide/", "note": "Source for 90-second counter-battery radar response time and 5-10 minute reload window."}, {"publisher": "Wikipedia", "title": "M142 HIMARS", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/M142_HIMARS", "note": ""}, {"publisher": "Wikipedia", "title": "2S19 Msta-S", "author": "", "year": "2026", "url": "https://en.wikipedia.org/wiki/2S19_Msta-S", "note": ""}, {"publisher": "Army-Technology.com", "title": "MSTA-S 2S19 152mm Self-Propelled Howitzer", "author": "", "year": "2024", "url": "https://www.army-technology.com/projects/mstas/", "note": ""}, {"publisher": "Army Recognition", "title": "Has the Russian 2S19 Msta-SM2 self-propelled howitzer proved its value in Ukraine?", "author": "Kazanin, M.", "year": "2025", "url": "https://www.armyrecognition.com/focus-analysis-conflicts/army/conflicts-in-the-world/russia-ukraine-war-2022/has-the-russian-2s19-msta-sm2-self-propelled-howitzer-proved-its-value-in-ukraine", "note": ""}, {"publisher": "Oryx", "title": "Documented combat losses · 2S19 and 2S19M2 in Ukraine", "author": "", "year": "2025", "url": "https://www.oryxspioenkop.com", "note": "OSINT documentation of Russian artillery losses through August 2025: 246 2S19 (194 destroyed) and 54 2S19M2 (33 destroyed)."}]};
+
+// ============================================================================
+// PALETTE (mirrors visualizations.py)
+// ============================================================================
+const C = {
+  pink_50:  '#FDF4F7', pink_100: '#FAE6EB', pink_200: '#F4CFD9',
+  pink_300: '#E8B5C8', pink_400: '#D88FA8', pink_500: '#B86B82',
+  pink_600: '#8C4D5F', pink_700: '#6E3548', pink_800: '#4F2632',
+  bg:       '#FAFAF7', line: '#1A1A18',
+  dim:      '#5F5E5A', faint: '#B4B2A9', grid: '#E5E3DC',
+  teal: '#5E8A7C', amber: '#C19A5C', red: '#A85659',
+  on_dark: '#F5F1E8',
+};
+
+// ============================================================================
+// STATE
+// ============================================================================
+const state = {
+  platformKey: DATA.platform_order[0],
+  munitionIdx: 0,
+  presetKey: 'custom',
+  useBaseline: true,
+  tau_t: 1.5,
+  tau_p: 5.0,
+  td: 7.0,
+  s: 1.0,
+  p0: 0.7,
+  range_km: 20,
+  ew: 'benign',
+  cb_window: 90,
+};
+
+// ============================================================================
+// CORE COMPUTATION (transliterated from simulation.py)
+// ============================================================================
+function timeOfFlightSeconds(rangeKm, isRocket) {
+  if (isRocket) return rangeKm / 0.4;
+  const baseFactor = 75.0 / Math.pow(25.0, 0.85);
+  return baseFactor * Math.pow(rangeKm, 0.85);
+}
+
+function ewFactor(munitionType, env) {
+  if (['GPS-guided', 'GPS-corrected', 'ballistic-missile'].includes(munitionType)) {
+    return { benign: 1.0, moderate: 0.5, saturation: 0.1 }[env];
+  }
+  if (munitionType === 'laser-SAL') {
+    return { benign: 1.0, moderate: 0.85, saturation: 0.6 }[env];
+  }
+  if (['GMLRS', 'GMLRS-ER'].includes(munitionType)) {
+    return { benign: 1.0, moderate: 0.65, saturation: 0.25 }[env];
+  }
+  return 1.0;
+}
+
+function computeEngagement(platform, params) {
+  const tau_t = params.useBaseline ? platform.tau_t_baseline_min : params.tau_t;
+  const munition = platform.munitions[params.munitionIdx] || platform.munitions[0];
+  const isRocket = ['wheeled_mlrs', 'tracked_mlrs'].includes(platform.type);
+
+  const effRange = Math.min(params.range_km, munition.max_range_km);
+  const tof_s = timeOfFlightSeconds(effRange, isRocket);
+
+  const ew = ewFactor(munition.type, params.ew);
+  const eff_p0 = params.p0 * ew;
+
+  const cycle_min = tau_t / params.s + params.tau_p;
+  const cycle_s = cycle_min * 60;
+  const K = params.tau_p / params.td;
+
+  const E = eff_p0 * Math.exp(-cycle_min / params.td);
+  const E_max = eff_p0 * Math.exp(-params.tau_p / params.td);
+
+  const cbExposure = platform.displacement_time_s;
+  const cbAtRisk = cbExposure > params.cb_window;
+
+  const salvo_n = isRocket
+    ? Math.min(platform.rounds_onboard, 6)
+    : platform.rounds_per_engagement;
+  const salvo_cum = E < 1 ? 1 - Math.pow(1 - E, salvo_n) : E;
+
+  return {
+    tau_t: tau_t,
+    munition: munition,
+    munitionName: munition.full_name,
+    tof_s: tof_s,
+    ewFactor: ew,
+    effP0: eff_p0,
+    cycleMin: cycle_min,
+    cycleS: cycle_s,
+    K: K,
+    E: E,
+    E_over_P0: eff_p0 > 0 ? E / eff_p0 : 0,
+    E_max: E_max,
+    E_max_over_P0: eff_p0 > 0 ? E_max / eff_p0 : 0,
+    cbExposure: cbExposure,
+    cbAtRisk: cbAtRisk,
+    salvoN: salvo_n,
+    salvoCum: salvo_cum,
+    isRocket: isRocket,
+    effRange: effRange,
+  };
+}
+
+// ============================================================================
+// SVG HELPERS
+// ============================================================================
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+function svgEl(tag, attrs = {}, children = []) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    el.setAttribute(k, v);
+  }
+  for (const c of children) {
+    if (typeof c === 'string') el.appendChild(document.createTextNode(c));
+    else if (c) el.appendChild(c);
+  }
+  return el;
+}
+
+// ============================================================================
+// VISUALIZATION 1: ENGAGEMENT DIORAMA
+// ============================================================================
+function drawDiorama(svg, platform, params, result) {
+  clear(svg);
+
+  const W = 1200, H = 650;
+  const groundY = H - 110;
+  const skyTop = 60;
+  const weaponX = 110;
+  const targetX = 1050;
+
+  // Subtle sky gradient
+  for (let i = 0; i < 14; i++) {
+    const y = groundY - (skyTop) - 30 + i * 12;
+    const a = (1 - i / 14) * 0.04;
+    svg.appendChild(svgEl('rect', {
+      x: 0, y: groundY - skyTop - 10 + i * 8, width: W, height: 8,
+      fill: C.pink_200, opacity: a,
+    }));
+  }
+
+  // Ground line
+  svg.appendChild(svgEl('line', {
+    x1: 0, y1: groundY, x2: W, y2: groundY,
+    stroke: C.line, 'stroke-width': 1.2,
+  }));
+
+  // Ground texture
+  const seed = 17;
+  let s = seed;
+  function rand() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+  for (let i = 0; i < 200; i++) {
+    svg.appendChild(svgEl('circle', {
+      cx: rand() * W, cy: groundY + 6 + rand() * 90,
+      r: 1.2, fill: C.faint, opacity: 0.5,
+    }));
+  }
+
+  // Range scale
+  const rangeKm = result.effRange.toFixed(1);
+  svg.appendChild(svgEl('line', {
+    x1: weaponX, y1: H - 50, x2: targetX, y2: H - 50,
+    stroke: C.dim, 'stroke-width': 0.8,
+    'marker-start': 'url(#arrow-start)', 'marker-end': 'url(#arrow-end)',
+  }));
+  // Arrow markers
+  const defs = svgEl('defs');
+  const mkArrow = (id, refX) => svgEl('marker', {
+    id: id, viewBox: '0 0 10 10', refX: refX, refY: 5,
+    markerWidth: 6, markerHeight: 6, orient: 'auto',
+  }, [svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: C.dim })]);
+  defs.appendChild(mkArrow('arrow-start', 0));
+  defs.appendChild(mkArrow('arrow-end', 10));
+  svg.appendChild(defs);
+  svg.appendChild(svgEl('text', {
+    x: (weaponX + targetX) / 2, y: H - 22,
+    'text-anchor': 'middle',
+    'font-size': 13, fill: C.dim, 'font-style': 'italic',
+    'font-family': 'DM Sans, sans-serif',
+  }, [`engagement range  ·  ${rangeKm} km`]));
+
+  // Weapon (icon)
+  const wBoxX = weaponX - 40;
+  const wBoxY = groundY - 80;
+  svg.appendChild(svgEl('rect', {
+    x: wBoxX, y: wBoxY, width: 95, height: 70, rx: 6, ry: 6,
+    fill: C.pink_500, stroke: C.pink_700, 'stroke-width': 1.2,
+  }));
+  // Wheels for towed/wheeled
+  if (platform.type === 'towed_tube' || platform.type === 'wheeled_mlrs') {
+    svg.appendChild(svgEl('circle', { cx: wBoxX + 25, cy: wBoxY + 70, r: 12, fill: C.pink_700 }));
+    svg.appendChild(svgEl('circle', { cx: wBoxX + 70, cy: wBoxY + 70, r: 12, fill: C.pink_700 }));
+  } else {
+    // tracks
+    svg.appendChild(svgEl('rect', {
+      x: wBoxX - 4, y: wBoxY + 64, width: 103, height: 14,
+      fill: C.pink_700,
+    }));
+  }
+  // Barrel
+  const barrelAngle = result.isRocket ? -50 : -32;
+  const angleRad = barrelAngle * Math.PI / 180;
+  const bx0 = wBoxX + 70, by0 = wBoxY + 25;
+  const bx1 = bx0 + 75 * Math.cos(angleRad);
+  const by1 = by0 + 75 * Math.sin(angleRad);
+  svg.appendChild(svgEl('line', {
+    x1: bx0, y1: by0, x2: bx1, y2: by1,
+    stroke: C.pink_700, 'stroke-width': 7, 'stroke-linecap': 'round',
+  }));
+  svg.appendChild(svgEl('text', {
+    x: weaponX + 5, y: wBoxY - 10, 'text-anchor': 'middle',
+    'font-size': 12, 'font-weight': 500, fill: C.line,
+    'font-family': 'DM Sans, sans-serif',
+  }, [platform.designation]));
+
+  // Drone
+  const droneX = (weaponX + targetX) / 2 + 80;
+  const droneY = skyTop + 60;
+  // drone body
+  svg.appendChild(svgEl('polygon', {
+    points: `${droneX - 18},${droneY} ${droneX},${droneY - 11} ${droneX + 18},${droneY} ${droneX},${droneY + 6}`,
+    fill: C.line,
+  }));
+  // wings
+  svg.appendChild(svgEl('line', {
+    x1: droneX - 32, y1: droneY, x2: droneX + 32, y2: droneY,
+    stroke: C.line, 'stroke-width': 2,
+  }));
+  // antenna
+  svg.appendChild(svgEl('line', {
+    x1: droneX, y1: droneY - 11, x2: droneX, y2: droneY - 27,
+    stroke: C.line, 'stroke-width': 1,
+  }));
+  svg.appendChild(svgEl('circle', { cx: droneX, cy: droneY - 28, r: 3.5, fill: C.teal }));
+
+  // Sensor links
+  svg.appendChild(svgEl('line', {
+    x1: droneX, y1: droneY + 7,
+    x2: targetX - 30, y2: groundY - 35,
+    stroke: C.teal, 'stroke-width': 1, 'stroke-dasharray': '5 4', opacity: 0.6,
+  }));
+  svg.appendChild(svgEl('text', {
+    x: (droneX + targetX) / 2 - 30, y: (droneY + groundY) / 2 - 20,
+    'font-size': 11, fill: C.teal, opacity: 0.85,
+    'font-style': 'italic', 'text-anchor': 'middle',
+    transform: `rotate(-22 ${(droneX + targetX) / 2 - 30} ${(droneY + groundY) / 2 - 20})`,
+    'font-family': 'DM Sans, sans-serif',
+  }, ['ISR feed']));
+  svg.appendChild(svgEl('line', {
+    x1: droneX, y1: droneY + 7,
+    x2: weaponX + 30, y2: groundY - 50,
+    stroke: C.teal, 'stroke-width': 0.8,
+    'stroke-dasharray': '5 4', opacity: 0.4,
+  }));
+
+  // Target (vehicle silhouette)
+  const tx = targetX, ty = groundY - 50;
+  svg.appendChild(svgEl('rect', {
+    x: tx - 38, y: ty, width: 76, height: 28, fill: C.line,
+  }));
+  svg.appendChild(svgEl('rect', {
+    x: tx - 22, y: ty - 16, width: 44, height: 16, fill: C.line,
+  }));
+  svg.appendChild(svgEl('line', {
+    x1: tx + 22, y1: ty - 8, x2: tx + 50, y2: ty - 8,
+    stroke: C.line, 'stroke-width': 2.5, 'stroke-linecap': 'round',
+  }));
+  for (const ox of [-28, -10, 10, 28]) {
+    svg.appendChild(svgEl('circle', { cx: tx + ox, cy: ty + 30, r: 5.5, fill: C.line }));
+  }
+  // Reticle
+  svg.appendChild(svgEl('circle', {
+    cx: tx, cy: ty, r: 70, fill: 'none',
+    stroke: C.pink_500, 'stroke-width': 1.4, opacity: 0.55,
+    'stroke-dasharray': '6 5',
+  }));
+  svg.appendChild(svgEl('circle', {
+    cx: tx, cy: ty, r: 95, fill: 'none',
+    stroke: C.pink_500, 'stroke-width': 0.7, opacity: 0.30,
+    'stroke-dasharray': '2 4',
+  }));
+
+  // Trajectory parabola
+  const apexY = result.isRocket ? skyTop + 100 : skyTop + 180;
+  const startX = bx1, startY = by1;
+  const endX = tx, endY = ty + 5;
+  const ctrlX = (startX + endX) / 2;
+  const ctrlY = apexY - 80;
+  const pathD = `M ${startX} ${startY} Q ${ctrlX} ${ctrlY} ${endX} ${endY}`;
+  svg.appendChild(svgEl('path', {
+    d: pathD, fill: 'none', stroke: C.pink_700,
+    'stroke-width': 4, opacity: 0.10,
+  }));
+  svg.appendChild(svgEl('path', {
+    d: pathD, fill: 'none', stroke: C.pink_700,
+    'stroke-width': 1.8,
+  }));
+  // Round at apex
+  function ptOnParabola(t) {
+    const x = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * ctrlX + t * t * endX;
+    const y = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * ctrlY + t * t * endY;
+    return [x, y];
+  }
+  const [apexPx, apexPy] = ptOnParabola(0.5);
+  svg.appendChild(svgEl('circle', {
+    cx: apexPx, cy: apexPy, r: 7, fill: C.pink_700,
+    stroke: C.bg, 'stroke-width': 2,
+  }));
+  for (const t of [0.2, 0.35, 0.65, 0.8]) {
+    const [px, py] = ptOnParabola(t);
+    const op = 0.6 - 0.5 * Math.abs(t - 0.5);
+    svg.appendChild(svgEl('circle', {
+      cx: px, cy: py, r: 2.5, fill: C.pink_700, opacity: op,
+    }));
+  }
+
+  // Timing badges (top)
+  const badges = [
+    { label: `τ_t = ${result.tau_t.toFixed(1)} min`, fill: C.pink_300 },
+    { label: `τ_p = ${params.tau_p.toFixed(1)} min`, fill: C.pink_500 },
+    { label: `TOF = ${result.tof_s.toFixed(0)} s`, fill: C.amber },
+    { label: `T_d = ${params.td.toFixed(1)} min`, fill: C.red },
+  ];
+  let bx = 60;
+  for (const b of badges) {
+    const txtW = b.label.length * 7 + 22;
+    svg.appendChild(svgEl('rect', {
+      x: bx, y: 18, width: txtW, height: 26, rx: 13, ry: 13,
+      fill: b.fill,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: bx + txtW / 2, y: 35, 'text-anchor': 'middle',
+      'font-size': 11, 'font-family': 'DM Mono, monospace',
+      'font-weight': 500, fill: '#FFFFFF',
+    }, [b.label]));
+    bx += txtW + 10;
+  }
+
+  // Outcome panel
+  const oColor = result.K > 1 ? C.red : (result.K > 0.3 ? C.amber : C.teal);
+  const opanX = W - 180;
+  const opanY = 70;
+  svg.appendChild(svgEl('rect', {
+    x: opanX, y: opanY, width: 160, height: 92, rx: 6, ry: 6,
+    fill: '#FFFFFF', stroke: oColor, 'stroke-width': 1.6,
+  }));
+  const lines = [
+    `K = ${result.K.toFixed(2)}`,
+    `E / P₀ = ${(result.E_over_P0 * 100).toFixed(1)}%`,
+    `P(kill) = ${(result.salvoCum * 100).toFixed(0)}%`,
+  ];
+  lines.forEach((l, i) => {
+    svg.appendChild(svgEl('text', {
+      x: opanX + 14, y: opanY + 26 + i * 22,
+      'font-size': 13, 'font-family': 'DM Mono, monospace',
+      fill: C.line,
+    }, [l]));
+  });
+}
+
+// ============================================================================
+// VISUALIZATION 2: TIMELINE
+// ============================================================================
+function drawTimeline(svg, platform, params, result) {
+  clear(svg);
+
+  const W = 1100, H = 380;
+  const margin = { top: 60, right: 40, bottom: 110, left: 40 };
+  const plotW = W - margin.left - margin.right;
+  const plotH = 60;
+  const barY = H / 2 - 50;
+
+  const phases = [
+    { name: 'Sensing & detection', dur: result.tau_t * 60 * 0.3, color: C.pink_200 },
+    { name: 'Fire control compute', dur: result.tau_t * 60 * 0.5 / params.s, color: C.pink_300 },
+    { name: 'Crew drill & laying', dur: result.tau_t * 60 * 0.2 / params.s, color: C.pink_400 },
+    { name: 'FSCM / clearance', dur: params.tau_p * 60, color: C.pink_600 },
+    { name: 'Time of flight', dur: result.tof_s, color: C.amber },
+  ];
+  const total = phases.reduce((a, p) => a + p.dur, 0);
+  const tdSec = params.td * 60;
+  const xMax = Math.max(total * 1.05, tdSec * 1.1);
+  const xScale = v => margin.left + (v / xMax) * plotW;
+
+  // Stacked bar
+  let cum = 0;
+  for (const p of phases) {
+    if (p.dur <= 0.01) continue;
+    const x = xScale(cum);
+    const w = xScale(cum + p.dur) - x;
+    svg.appendChild(svgEl('rect', {
+      x: x, y: barY, width: w, height: plotH,
+      fill: p.color, stroke: C.bg, 'stroke-width': 2,
+    }));
+    if (w > 50) {
+      svg.appendChild(svgEl('text', {
+        x: x + w / 2, y: barY + plotH / 2 + 4,
+        'text-anchor': 'middle', 'font-size': 11,
+        'font-family': 'DM Sans, sans-serif',
+        fill: [C.pink_600, C.pink_700].includes(p.color) ? '#FFFFFF' : C.line,
+        'font-weight': 500,
+      }, [`${p.dur.toFixed(0)}s`]));
+    }
+    cum += p.dur;
+  }
+
+  // T_d marker
+  const tdX = xScale(tdSec);
+  if (tdX < W) {
+    svg.appendChild(svgEl('line', {
+      x1: tdX, y1: barY - 10, x2: tdX, y2: barY + plotH + 30,
+      stroke: C.red, 'stroke-width': 1.4,
+      'stroke-dasharray': '5 4', opacity: 0.7,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: tdX + 6, y: barY - 16, 'font-size': 12,
+      fill: C.red, 'font-family': 'DM Sans, sans-serif',
+    }, [`T_d = ${params.td.toFixed(1)} min`]));
+  }
+
+  // CB marker
+  const cbX = xScale(params.cb_window);
+  if (cbX < W) {
+    svg.appendChild(svgEl('line', {
+      x1: cbX, y1: barY - 10, x2: cbX, y2: barY + plotH + 30,
+      stroke: C.teal, 'stroke-width': 1.4,
+      'stroke-dasharray': '2 4', opacity: 0.7,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: cbX + 6, y: barY + plotH + 50, 'font-size': 11,
+      fill: C.teal, 'font-family': 'DM Sans, sans-serif',
+    }, [`CB radar ~${params.cb_window}s`]));
+  }
+
+  // Total annotation
+  const totalX2 = xScale(total);
+  svg.appendChild(svgEl('line', {
+    x1: margin.left, y1: barY - 28, x2: totalX2, y2: barY - 28,
+    stroke: C.dim, 'stroke-width': 0.6,
+    'marker-start': 'url(#arr-l)', 'marker-end': 'url(#arr-r)',
+  }));
+  const defs = svgEl('defs');
+  defs.appendChild(svgEl('marker', {
+    id: 'arr-l', viewBox: '0 0 10 10', refX: 0, refY: 5,
+    markerWidth: 6, markerHeight: 6, orient: 'auto',
+  }, [svgEl('path', { d: 'M 10 0 L 0 5 L 10 10 z', fill: C.dim })]));
+  defs.appendChild(svgEl('marker', {
+    id: 'arr-r', viewBox: '0 0 10 10', refX: 10, refY: 5,
+    markerWidth: 6, markerHeight: 6, orient: 'auto',
+  }, [svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: C.dim })]));
+  svg.appendChild(defs);
+  svg.appendChild(svgEl('text', {
+    x: (margin.left + totalX2) / 2, y: barY - 36, 'text-anchor': 'middle',
+    'font-size': 12, fill: C.line, 'font-weight': 500,
+    'font-family': 'DM Sans, sans-serif',
+  }, [`Total engagement window: ${total.toFixed(0)}s (${(total / 60).toFixed(1)} min)`]));
+
+  // X axis
+  svg.appendChild(svgEl('line', {
+    x1: margin.left, y1: barY + plotH + 4, x2: W - margin.right, y2: barY + plotH + 4,
+    stroke: C.faint, 'stroke-width': 0.6,
+  }));
+  // Ticks
+  const tickCount = 8;
+  for (let i = 0; i <= tickCount; i++) {
+    const t = (xMax * i / tickCount);
+    const x = xScale(t);
+    svg.appendChild(svgEl('line', {
+      x1: x, y1: barY + plotH + 4, x2: x, y2: barY + plotH + 8,
+      stroke: C.faint,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: x, y: barY + plotH + 22,
+      'text-anchor': 'middle', 'font-size': 10,
+      fill: C.dim, 'font-family': 'DM Mono, monospace',
+    }, [t.toFixed(0)]));
+  }
+  svg.appendChild(svgEl('text', {
+    x: W / 2, y: barY + plotH + 80, 'text-anchor': 'middle',
+    'font-size': 12, fill: C.dim, 'font-family': 'DM Sans, sans-serif',
+  }, ['Seconds from fire mission receipt']));
+
+  // Legend (below)
+  const legY = H - 35;
+  let legX = margin.left;
+  for (const p of phases) {
+    svg.appendChild(svgEl('rect', {
+      x: legX, y: legY, width: 14, height: 14, fill: p.color,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: legX + 20, y: legY + 11, 'font-size': 10.5,
+      fill: C.line, 'font-family': 'DM Sans, sans-serif',
+    }, [`${p.name}: ${p.dur.toFixed(0)}s`]));
+    legX += 12 + 22 + (p.name + `: ${p.dur.toFixed(0)}s`).length * 5.5;
+  }
+}
+
+// ============================================================================
+// VISUALIZATION 3: DECAY CURVE
+// ============================================================================
+function drawDecay(svg, platform, params, result) {
+  clear(svg);
+
+  const W = 1100, H = 600;
+  const m = { top: 50, right: 220, bottom: 60, left: 70 };
+  const plotW = W - m.left - m.right;
+  const plotH = H - m.top - m.bottom;
+
+  const tMax = Math.max(45, result.cycleMin * 1.4, params.td * 4);
+  const yMax = Math.max(result.effP0, params.p0) * 1.10;
+
+  const xScale = t => m.left + (t / tMax) * plotW;
+  const yScale = y => m.top + plotH - (y / yMax) * plotH;
+
+  // Background
+  svg.appendChild(svgEl('rect', {
+    x: m.left, y: m.top, width: plotW, height: plotH,
+    fill: C.bg,
+  }));
+
+  // Grid
+  for (let i = 0; i <= 10; i++) {
+    const yv = (yMax * i / 10);
+    svg.appendChild(svgEl('line', {
+      x1: m.left, y1: yScale(yv), x2: m.left + plotW, y2: yScale(yv),
+      stroke: C.grid, 'stroke-width': 0.5,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: m.left - 8, y: yScale(yv) + 4,
+      'text-anchor': 'end', 'font-size': 10,
+      fill: C.dim, 'font-family': 'DM Mono, monospace',
+    }, [yv.toFixed(2)]));
+  }
+  for (let i = 0; i <= 9; i++) {
+    const xv = (tMax * i / 9);
+    svg.appendChild(svgEl('line', {
+      x1: xScale(xv), y1: m.top, x2: xScale(xv), y2: m.top + plotH,
+      stroke: C.grid, 'stroke-width': 0.5,
+    }));
+    svg.appendChild(svgEl('text', {
+      x: xScale(xv), y: m.top + plotH + 18,
+      'text-anchor': 'middle', 'font-size': 10,
+      fill: C.dim, 'font-family': 'DM Mono, monospace',
+    }, [xv.toFixed(0)]));
+  }
+
+  // Decay curve
+  const points = [];
+  const N = 200;
+  for (let i = 0; i <= N; i++) {
+    const t = tMax * i / N;
+    const y = result.effP0 * Math.exp(-t / params.td);
+    points.push(`${xScale(t).toFixed(2)},${yScale(y).toFixed(2)}`);
+  }
+  svg.appendChild(svgEl('polyline', {
+    points: points.join(' '),
+    fill: 'none', stroke: C.line, 'stroke-width': 1.6,
+  }));
+
+  // Operating point
+  svg.appendChild(svgEl('line', {
+    x1: xScale(result.cycleMin), y1: yScale(0),
+    x2: xScale(result.cycleMin), y2: yScale(result.E),
+    stroke: C.pink_500, 'stroke-width': 0.8, 'stroke-dasharray': '4 4', opacity: 0.6,
+  }));
+  svg.appendChild(svgEl('circle', {
+    cx: xScale(result.cycleMin), cy: yScale(result.E),
+    r: 8, fill: C.pink_500, stroke: C.bg, 'stroke-width': 2,
+  }));
+
+  // Asymptotic limit (s -> infinity)
+  svg.appendChild(svgEl('line', {
+    x1: xScale(params.tau_p), y1: yScale(0),
+    x2: xScale(params.tau_p), y2: yScale(result.E_max),
+    stroke: C.teal, 'stroke-width': 0.8, 'stroke-dasharray': '2 4', opacity: 0.6,
+  }));
+  // Triangle marker
+  const tx_ = xScale(params.tau_p), ty_ = yScale(result.E_max);
+  svg.appendChild(svgEl('polygon', {
+    points: `${tx_ - 6},${ty_ + 5} ${tx_ + 6},${ty_ + 5} ${tx_},${ty_ - 6}`,
+    fill: C.teal, stroke: C.bg, 'stroke-width': 2,
+  }));
+
+  // Axis labels
+  svg.appendChild(svgEl('text', {
+    x: m.left + plotW / 2, y: H - 18,
+    'text-anchor': 'middle', 'font-size': 12, fill: C.dim,
+    'font-family': 'DM Sans, sans-serif',
+  }, ['Cycle time (minutes)']));
+  svg.appendChild(svgEl('text', {
+    x: 18, y: m.top + plotH / 2,
+    'text-anchor': 'middle', 'font-size': 12, fill: C.dim,
+    transform: `rotate(-90 18 ${m.top + plotH / 2})`,
+    'font-family': 'DM Sans, sans-serif',
+  }, ['Engagement probability']));
+
+  // Annotation panel (right side)
+  const ax = W - m.right + 10, ay = m.top + 10;
+  svg.appendChild(svgEl('rect', {
+    x: ax, y: ay, width: m.right - 20, height: 165, rx: 4, ry: 4,
+    fill: C.pink_50, stroke: C.pink_400, 'stroke-width': 0.6,
+  }));
+  const annLines = [
+    `K = τ_p / T_d = ${result.K.toFixed(2)}`,
+    `E / P₀ = ${(result.E_over_P0 * 100).toFixed(1)}%`,
+    `E_max / P₀ = ${(result.E_max_over_P0 * 100).toFixed(1)}%`,
+    `Amdahl ceiling = ${result.tau_p > 0 ? ((result.tau_t + params.tau_p) / params.tau_p).toFixed(2) : '∞'}×`,
+    `EW degradation = ${((1 - result.ewFactor) * 100).toFixed(0)}%`,
+  ];
+  annLines.forEach((line, i) => {
+    svg.appendChild(svgEl('text', {
+      x: ax + 14, y: ay + 28 + i * 22,
+      'font-size': 12, 'font-family': 'DM Mono, monospace', fill: C.line,
+    }, [line]));
+  });
+
+  // Legend
+  svg.appendChild(svgEl('circle', {
+    cx: ax + 14, cy: ay + 200, r: 6, fill: C.pink_500,
+    stroke: C.bg, 'stroke-width': 1.5,
+  }));
+  svg.appendChild(svgEl('text', {
+    x: ax + 28, y: ay + 204, 'font-size': 11.5, fill: C.line,
+    'font-family': 'DM Sans, sans-serif',
+  }, [`Operating point · E = ${result.E.toFixed(3)}`]));
+  svg.appendChild(svgEl('polygon', {
+    points: `${ax + 8},${ay + 230} ${ax + 20},${ay + 230} ${ax + 14},${ay + 218}`,
+    fill: C.teal, stroke: C.bg, 'stroke-width': 1.5,
+  }));
+  svg.appendChild(svgEl('text', {
+    x: ax + 28, y: ay + 230, 'font-size': 11.5, fill: C.line,
+    'font-family': 'DM Sans, sans-serif',
+  }, [`Asymptotic · E_max = ${result.E_max.toFixed(3)}`]));
+
+  // Title
+  svg.appendChild(svgEl('text', {
+    x: m.left, y: 28,
+    'font-size': 13, 'font-weight': 500, fill: C.line,
+    'font-family': 'DM Sans, sans-serif',
+  }, [`Perishability decay · ${platform.name} · ${result.munition.name}`]));
+}
+
+// ============================================================================
+// PARAMETER COLLECTION
+// ============================================================================
+function readParams() {
+  return {
+    useBaseline: document.getElementById('use-baseline').checked,
+    tau_t: parseFloat(document.getElementById('tau-t').value),
+    tau_p: parseFloat(document.getElementById('tau-p').value),
+    td:    parseFloat(document.getElementById('td').value),
+    s:     parseFloat(document.getElementById('s').value),
+    p0:    parseFloat(document.getElementById('p0').value),
+    range_km: parseFloat(document.getElementById('range-km').value),
+    ew: document.getElementById('ew-env').value,
+    cb_window: parseInt(document.getElementById('cb-window').value),
+    munitionIdx: parseInt(document.getElementById('munition-select').value),
+  };
+}
+
+// ============================================================================
+// RENDERING / DOM UPDATES
+// ============================================================================
+function fmt(n, d = 1) { return Number(n).toFixed(d); }
+
+function updateMetrics(result) {
+  document.getElementById('m-k').textContent = fmt(result.K, 2);
+  const kDelta = document.getElementById('m-k-delta');
+  if (result.K > 1) {
+    kDelta.textContent = 'procedurally bound';
+    kDelta.className = 'metric-delta warn';
+  } else {
+    kDelta.textContent = 'technically bound';
+    kDelta.className = 'metric-delta good';
+  }
+  document.getElementById('m-cycle').textContent = `${fmt(result.cycleMin, 1)} min`;
+  document.getElementById('m-cycle-delta').textContent = `${fmt(result.cycleS, 0)} s`;
+
+  document.getElementById('m-e').textContent = `${fmt(result.E_over_P0 * 100, 1)}%`;
+  document.getElementById('m-e-delta').textContent =
+    `asymptote ${fmt(result.E_max_over_P0 * 100, 1)}%`;
+
+  document.getElementById('m-tof').textContent = `${fmt(result.tof_s, 0)} s`;
+  document.getElementById('m-tof-delta').textContent = `@ ${fmt(result.effRange, 0)} km`;
+
+  document.getElementById('m-pkill').textContent = `${fmt(result.salvoCum * 100, 0)}%`;
+  document.getElementById('m-pkill-delta').textContent = `${result.salvoN} rounds`;
+}
+
+function updateInterpretation(result) {
+  const box = document.getElementById('regime-interpretation');
+  let txt, cls;
+  if (result.K > 5) {
+    cls = 'warn';
+    txt = `<b>K = ${fmt(result.K, 2)} ≫ 1 · deeply procedurally bound.</b> ` +
+          `Even with infinite technical investment, only ${fmt(result.E_max_over_P0 * 100, 1)}% ` +
+          `of baseline kill probability is recoverable. Doctrinal reform of FSCM clearance ` +
+          `authority is the higher-leverage intervention. Network-speed investment is ` +
+          `misallocated capital.`;
+  } else if (result.K > 1) {
+    cls = 'warn';
+    txt = `<b>K = ${fmt(result.K, 2)} > 1 · procedurally bound.</b> System has crossed ` +
+          `into the regime where technical investment yields rapidly diminishing returns. ` +
+          `Asymptotic recovery is ${fmt(result.E_max_over_P0 * 100, 1)}%. The procedural ` +
+          `overhead must shrink before further sensor-shooter compression matters.`;
+  } else if (result.K > 0.3) {
+    cls = '';
+    txt = `<b>K = ${fmt(result.K, 2)} · transition zone.</b> Both technical and ` +
+          `doctrinal investment yield meaningful returns. This is the regime where the ` +
+          `marginal-dollar question between sensor-shooter compression and FSCM reform ` +
+          `genuinely needs to be argued.`;
+  } else {
+    cls = 'good';
+    txt = `<b>K = ${fmt(result.K, 2)} ≪ 1 · technically bound.</b> Procedural overhead ` +
+          `is small relative to target perishability. Network-speed investment yields the ` +
+          `projected returns. This is the regime CJADC2 and JFN architects assume.`;
+  }
+  box.className = 'info-box ' + cls;
+  box.innerHTML = txt;
+}
+
+function updateDioramaSpecs(platform, params, result) {
+  document.getElementById('diorama-platform-specs').innerHTML = `
+    <tr><td>Designation</td><td>${platform.designation}</td></tr>
+    <tr><td>Origin</td><td>${platform.origin}</td></tr>
+    <tr><td>Year adopted</td><td>${platform.year_adopted}</td></tr>
+    <tr><td>Crew</td><td>${platform.crew}</td></tr>
+    <tr><td>Burst ROF</td><td>${platform.rate_of_fire_burst_rpm} rpm</td></tr>
+  `;
+  const m = result.munition;
+  document.getElementById('diorama-munition-specs').innerHTML = `
+    <tr><td>Selected</td><td>${m.name}</td></tr>
+    <tr><td>Type</td><td>${m.type}</td></tr>
+    <tr><td>Max range</td><td>${fmt(m.max_range_km, 0)} km</td></tr>
+    <tr><td>CEP</td><td>${m.cep_m !== null ? m.cep_m + ' m' : 'unguided'}</td></tr>
+    <tr><td>Warhead</td><td>${fmt(m.warhead_kg, 1)} kg</td></tr>
+  `;
+  const cbStatus = result.cbAtRisk ? 'AT RISK' : 'within window';
+  document.getElementById('diorama-survivability').innerHTML = `
+    <tr><td>Displacement</td><td>${platform.displacement_time_s} s</td></tr>
+    <tr><td>CB window</td><td>${params.cb_window} s</td></tr>
+    <tr><td>CB margin</td><td>${(params.cb_window - platform.displacement_time_s >= 0 ? '+' : '') + (params.cb_window - platform.displacement_time_s)} s</td></tr>
+    <tr><td>EW degradation</td><td>${fmt((1 - result.ewFactor) * 100, 0)}%</td></tr>
+    <tr><td>Effective P₀</td><td>${fmt(result.effP0, 2)}</td></tr>
+  `;
+}
+
+function updateTimelineDom(platform, params, result) {
+  const total = result.cycleS + result.tof_s;
+  document.getElementById('timeline-info').innerHTML =
+    `From fire mission receipt to round impact: ` +
+    `<b>${total.toFixed(0)} sec (${(total / 60).toFixed(1)} min)</b>. ` +
+    `Target decorrelation T_d = <b>${params.td.toFixed(1)} min</b> ` +
+    `(${(params.td * 60).toFixed(0)} sec). Counter-battery threshold: ` +
+    `<b>${params.cb_window} sec</b>.`;
+
+  document.getElementById('timeline-phases').innerHTML = `
+    <tr><td>Sensing &amp; detection</td><td>${(result.tau_t * 60 * 0.3).toFixed(1)} s</td></tr>
+    <tr><td>Fire control compute</td><td>${(result.tau_t * 60 * 0.5 / params.s).toFixed(1)} s</td></tr>
+    <tr><td>Crew drill &amp; laying</td><td>${(result.tau_t * 60 * 0.2 / params.s).toFixed(1)} s</td></tr>
+    <tr><td>FSCM clearance</td><td>${(params.tau_p * 60).toFixed(0)} s</td></tr>
+    <tr><td>Time of flight</td><td>${result.tof_s.toFixed(1)} s</td></tr>
+    <tr><td><b>Total</b></td><td><b>${total.toFixed(0)} s</b></td></tr>
+  `;
+  let chk;
+  if (result.cycleS > params.td * 60) {
+    chk = `<div class="info-box warn">Cycle time exceeds target decorrelation. Target has likely repositioned by impact. Engagement is unlikely to be effective.</div>`;
+  } else if (result.cycleS > params.td * 60 * 0.5) {
+    chk = `<div class="info-box">Cycle time approaches target decorrelation. Marginal engagement; outcome highly sensitive to perishability assumption.</div>`;
+  } else {
+    chk = `<div class="info-box good">Cycle time well within target dwell. High-confidence engagement.</div>`;
+  }
+  document.getElementById('timeline-checks').innerHTML = chk;
+}
+
+function updateDecayDom(platform, params, result) {
+  document.getElementById('decay-info').innerHTML =
+    `P(kill | t) = P₀ · exp(−t/T_d) governs target effectiveness as a function ` +
+    `of cycle time. The current operating point sits at ` +
+    `(${result.cycleMin.toFixed(1)} min, E = ${result.E.toFixed(3)}). ` +
+    `The asymptotic limit (s→∞, technical latency removed entirely) sits at ` +
+    `(${params.tau_p.toFixed(1)} min, E_max = ${result.E_max.toFixed(3)}).`;
+}
+
+function updateSpecsTab(platform, params, result) {
+  document.getElementById('spec-title').textContent = platform.name;
+  document.getElementById('spec-badges').innerHTML =
+    `<span class="badge badge-pink">${platform.designation}</span>` +
+    `<span class="badge badge-dark">${platform.origin}</span>` +
+    `<span class="badge badge-amber">${platform.year_adopted}</span>`;
+
+  const sc = document.getElementById('weapon-schematic-container');
+  const tpl = document.querySelector(`#schematics-store [data-key="${state.platformKey}"]`);
+  sc.innerHTML = tpl ? tpl.innerHTML : '';
+
+  document.getElementById('spec-overview').innerHTML = `
+    <tr><td>Manufacturer</td><td>${platform.manufacturer}</td></tr>
+    <tr><td>In-service inventory</td><td>${platform.in_service_count}</td></tr>
+    <tr><td>Platform type</td><td>${platform.type.replace(/_/g, ' ')}</td></tr>
+    <tr><td>Fire control</td><td style="font-size: 11px;">${platform.fire_control_system}</td></tr>
+    <tr><td>Baseline τ_t</td><td>${platform.tau_t_baseline_min} min</td></tr>
+  `;
+
+  const isRocket = ['wheeled_mlrs', 'tracked_mlrs'].includes(platform.type);
+  const blDesc = isRocket ? 'rocket' : `L/${platform.barrel_length_calibers}`;
+  const mv = platform.muzzle_velocity_ms ? `${platform.muzzle_velocity_ms} m/s` : 'rocket motor';
+  document.getElementById('spec-ballistics').innerHTML = `
+    <tr><td>Caliber</td><td>${platform.caliber_mm} mm</td></tr>
+    <tr><td>Barrel</td><td>${blDesc}</td></tr>
+    <tr><td>Muzzle velocity</td><td>${mv}</td></tr>
+    <tr><td>Elevation</td><td>${platform.elevation_range_deg[0]}° to +${platform.elevation_range_deg[1]}°</td></tr>
+  `;
+  document.getElementById('spec-firing').innerHTML = `
+    <tr><td>Crew</td><td>${platform.crew}</td></tr>
+    <tr><td>Onboard rounds</td><td>${platform.rounds_onboard || 'towed'}</td></tr>
+    <tr><td>Sustained ROF</td><td>${platform.rate_of_fire_sustained_rpm} rpm</td></tr>
+    <tr><td>Burst ROF</td><td>${platform.rate_of_fire_burst_rpm} rpm</td></tr>
+  `;
+  document.getElementById('spec-mobility').innerHTML = `
+    <tr><td>Combat weight</td><td>${platform.combat_weight_kg.toLocaleString()} kg</td></tr>
+    <tr><td>Max road speed</td><td>${platform.max_road_speed_kmh} km/h</td></tr>
+    <tr><td>Range</td><td>${platform.operational_range_km} km</td></tr>
+    <tr><td>Emplacement</td><td>${platform.emplacement_time_s} s</td></tr>
+    <tr><td>Displacement</td><td>${platform.displacement_time_s} s</td></tr>
+  `;
+  document.getElementById('spec-fcs').innerHTML = `
+    <tr><td>Digital FCS</td><td>${platform.digital_fire_control ? 'Yes' : 'No'}</td></tr>
+    <tr><td>Primary precision</td><td style="font-size: 11px;">${platform.primary_precision_munition}</td></tr>
+  `;
+
+  const munList = document.getElementById('munitions-list');
+  munList.innerHTML = '';
+  platform.munitions.forEach((m, i) => {
+    const sel = i === state.munitionIdx ? 'selected' : '';
+    const cep = m.cep_m !== null ? `CEP ${m.cep_m} m` : 'unguided';
+    const srcStr = m.sources.map(s => s.author ? `${s.author}, ${s.publisher} (${s.year})` : `${s.publisher} (${s.year})`).join(' · ');
+    const card = document.createElement('div');
+    card.className = `munition-card ${sel}`;
+    card.innerHTML = `
+      <div class="munition-head">
+        <div>
+          <span class="munition-name">${m.full_name}</span>
+          <span class="munition-type">${m.type} · ${cep}</span>
+        </div>
+        <div class="munition-stats">${fmt(m.max_range_km, 1)} km · ${fmt(m.warhead_kg, 1)} kg</div>
+      </div>
+      ${m.notes ? `<div class="munition-notes">${m.notes}</div>` : ''}
+      ${srcStr ? `<div class="munition-sources">Sources: ${srcStr}</div>` : ''}
+    `;
+    munList.appendChild(card);
+  });
+
+  document.getElementById('platform-notes').innerHTML = platform.notes
+    ? `<h4>Platform notes</h4><div class="info-box">${platform.notes}</div>` : '';
+  document.getElementById('ukraine-lessons').innerHTML = platform.operational_lessons_ukraine
+    ? `<h4>Operational lessons · Ukraine 2022-2026</h4><div class="info-box">${platform.operational_lessons_ukraine}</div>` : '';
+}
+
+function buildSourcesTab() {
+  document.getElementById('sources-intro').innerHTML =
+    `<b>${DATA.sources.length} unique sources</b> are cited across the four ` +
+    `reference platforms. Citation hierarchy: (1) primary manufacturer ` +
+    `documentation, (2) RUSI / CEPA peer-reviewed research, (3) US Army and ` +
+    `DoD program documentation, (4) open-source technical (Army Recognition, ` +
+    `Army-Technology, Calibre Defence), (5) Wikipedia and Oryx for ` +
+    `cross-reference and combat-loss documentation only. ` +
+    `All numerical specifications are open-source unclassified figures.`;
+
+  const primary = ['Royal United Services Institute', 'BAE Systems', 'Lockheed Martin',
+                   'US Army JPEO Armaments and Ammunition · PM TAS',
+                   'DSIAC (Defense Systems Information Analysis Center)'];
+  const openTech = ['Army Recognition', 'Army-Technology.com', 'Calibre Defence',
+                    'The Defense Post', 'Defense Feeds', 'Global Military'];
+  const cross = ['Wikipedia', 'Oryx'];
+  const bucket = s => primary.includes(s.publisher) ? 0
+                    : openTech.includes(s.publisher) ? 1
+                    : cross.includes(s.publisher) ? 2 : 1;
+  const sorted = DATA.sources.slice().sort((a, b) => {
+    return bucket(a) - bucket(b) || a.publisher.localeCompare(b.publisher) ||
+           a.year.localeCompare(b.year);
+  });
+  const labels = ['Primary research and manufacturer documentation',
+                  'Open-source technical references',
+                  'Cross-reference sources'];
+  const list = document.getElementById('sources-list');
+  list.innerHTML = '';
+  let lastB = -1;
+  for (const s of sorted) {
+    const b = bucket(s);
+    if (b !== lastB) {
+      const h = document.createElement('h4');
+      h.textContent = labels[b];
+      h.style.marginTop = '1.8rem';
+      list.appendChild(h);
+      lastB = b;
+    }
+    const card = document.createElement('div');
+    card.className = 'source-card';
+    const author = s.author ? `<span class="source-author">${s.author}.</span> ` : '';
+    const url = s.url ? `<div class="source-url">${s.url}</div>` : '';
+    const note = s.note ? `<div class="source-note">${s.note}</div>` : '';
+    card.innerHTML = `
+      <div class="source-pub">${s.publisher}</div>
+      <div style="margin-top: 4px;">
+        ${author}<span class="source-title">"${s.title}"</span>
+        <span class="source-meta">· ${s.year}</span>
+      </div>
+      ${url}${note}
+    `;
+    list.appendChild(card);
+  }
+}
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+function buildPlatformRadio() {
+  const container = document.getElementById('platform-radio');
+  for (const key of DATA.platform_order) {
+    const p = DATA.weapons[key];
+    const id = `pf-${key}`;
+    const wrap = document.createElement('label');
+    wrap.htmlFor = id;
+    wrap.innerHTML = `<input type="radio" name="platform" value="${key}" id="${id}" ${key === state.platformKey ? 'checked' : ''} /><span>${p.name}</span>`;
+    if (key === state.platformKey) wrap.classList.add('selected');
+    wrap.querySelector('input').addEventListener('change', e => {
+      state.platformKey = e.target.value;
+      state.munitionIdx = 0;
+      document.querySelectorAll('#platform-radio label').forEach(l => l.classList.remove('selected'));
+      wrap.classList.add('selected');
+      buildMunitionSelect();
+      applyBaseline();
+      updateAll();
+    });
+    container.appendChild(wrap);
+  }
+}
+
+function buildMunitionSelect() {
+  const sel = document.getElementById('munition-select');
+  sel.innerHTML = '';
+  const p = DATA.weapons[state.platformKey];
+  p.munitions.forEach((m, i) => {
+    const o = document.createElement('option');
+    o.value = i;
+    o.textContent = `${m.name} · ${m.max_range_km.toFixed(0)} km`;
+    sel.appendChild(o);
+  });
+  sel.value = state.munitionIdx;
+  // Update range slider max based on munition
+  const maxRange = Math.min(500, p.munitions[state.munitionIdx].max_range_km);
+  const r = document.getElementById('range-km');
+  r.max = maxRange;
+  if (parseFloat(r.value) > maxRange) r.value = Math.min(20, maxRange);
+  document.getElementById('range-value').textContent = r.value;
+}
+
+function buildPresetSelect() {
+  const sel = document.getElementById('preset-select');
+  const o0 = document.createElement('option');
+  o0.value = 'custom';
+  o0.textContent = 'Custom (manual)';
+  sel.appendChild(o0);
+  for (const [k, v] of Object.entries(DATA.presets)) {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = v.label;
+    sel.appendChild(o);
+  }
+  sel.addEventListener('change', e => {
+    state.presetKey = e.target.value;
+    if (state.presetKey !== 'custom') {
+      const p = DATA.presets[state.presetKey];
+      document.getElementById('tau-t').value = p.tau_t_min;
+      document.getElementById('tau-p').value = p.tau_p_min;
+      document.getElementById('td').value = p.td_min;
+      document.getElementById('p0').value = p.p0;
+      document.getElementById('ew-env').value = p.ew_environment;
+      // Sync labels
+      document.getElementById('tau-t-value').textContent = p.tau_t_min;
+      document.getElementById('tau-p-value').textContent = p.tau_p_min.toFixed(1);
+      document.getElementById('td-value').textContent = p.td_min.toFixed(1);
+      document.getElementById('p0-value').textContent = p.p0.toFixed(2);
+    }
+    updatePresetBanner();
+    updateAll();
+  });
+}
+
+function updatePresetBanner() {
+  const banner = document.getElementById('preset-banner');
+  if (state.presetKey === 'custom') {
+    banner.style.display = 'none';
+  } else {
+    const p = DATA.presets[state.presetKey];
+    banner.innerHTML = `<b>Active preset:</b> ${p.label}<br><span style="opacity: 0.85; font-size: 13px;">${p.description}</span>`;
+    banner.style.display = 'block';
+  }
+}
+
+function applyBaseline() {
+  const p = DATA.weapons[state.platformKey];
+  document.getElementById('baseline-tau-t').textContent = p.tau_t_baseline_min.toFixed(2);
+  document.getElementById('tau-t').value = p.tau_t_baseline_min;
+  document.getElementById('tau-t-value').textContent = p.tau_t_baseline_min.toFixed(1);
+}
+
+function bindControls() {
+  // Sliders update value labels and trigger update
+  const sliders = ['tau-t', 'tau-p', 'td', 's', 'p0', 'range-km', 'cb-window'];
+  const labels  = { 'tau-t': 'tau-t-value', 'tau-p': 'tau-p-value', 'td': 'td-value',
+                    's': 's-value', 'p0': 'p0-value',
+                    'range-km': 'range-value', 'cb-window': 'cb-value' };
+  const fmtFn   = { 'tau-t': v => Number(v).toFixed(1), 'tau-p': v => Number(v).toFixed(1),
+                    'td': v => Number(v).toFixed(1), 's': v => v,
+                    'p0': v => Number(v).toFixed(2), 'range-km': v => v, 'cb-window': v => v };
+  sliders.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      document.getElementById(labels[id]).textContent = fmtFn[id](el.value);
+      updateAll();
+    });
+  });
+
+  document.getElementById('munition-select').addEventListener('change', e => {
+    state.munitionIdx = parseInt(e.target.value);
+    // Update range slider max
+    const m = DATA.weapons[state.platformKey].munitions[state.munitionIdx];
+    const r = document.getElementById('range-km');
+    r.max = Math.min(500, m.max_range_km);
+    if (parseFloat(r.value) > r.max) {
+      r.value = Math.min(20, r.max);
+      document.getElementById('range-value').textContent = r.value;
+    }
+    updateAll();
+  });
+
+  document.getElementById('ew-env').addEventListener('change', updateAll);
+
+  document.getElementById('use-baseline').addEventListener('change', e => {
+    const checked = e.target.checked;
+    document.getElementById('baseline-display').style.display = checked ? 'block' : 'none';
+    document.getElementById('manual-tau-t-group').style.display = checked ? 'none' : 'block';
+    if (checked) applyBaseline();
+    updateAll();
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      // Re-render visualization for the activated tab in case it was hidden
+      updateAll();
+    });
+  });
+}
+
+function updateAll() {
+  const params = readParams();
+  const platform = DATA.weapons[state.platformKey];
+  const result = computeEngagement(platform, params);
+
+  updateMetrics(result);
+  drawDiorama(document.getElementById('diorama-svg'), platform, params, result);
+  drawTimeline(document.getElementById('timeline-svg'), platform, params, result);
+  drawDecay(document.getElementById('decay-svg'), platform, params, result);
+  updateInterpretation(result);
+  updateDioramaSpecs(platform, params, result);
+  updateTimelineDom(platform, params, result);
+  updateDecayDom(platform, params, result);
+  updateSpecsTab(platform, params, result);
+}
+
+// Boot
+document.addEventListener('DOMContentLoaded', () => {
+  buildPlatformRadio();
+  buildMunitionSelect();
+  buildPresetSelect();
+  applyBaseline();
+  bindControls();
+  buildSourcesTab();
+  updateAll();
+});
+</script>
+</body>
+</html>
